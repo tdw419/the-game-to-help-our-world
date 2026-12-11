@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import * as points from './points';
-
-const MODULE_PATH = fileURLToPath(new URL('./points.ts', import.meta.url));
-const SOURCE = readFileSync(MODULE_PATH, 'utf8');
+import SOURCE from './points.ts?raw';
 
 // Canonical mission ids and their point values come from missions.md (3–30 idiom).
 const MISSION_A = 'volunteer-animal-shelter'; // 15 pts
