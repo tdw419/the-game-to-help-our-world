@@ -5,15 +5,15 @@
   "repo_head_at_lane_creation": "8d2bfa673947",
   "rungs": {
     "rung1": {
-      "status": "IN_PROGRESS",
+      "status": "LANDED",
       "title": "Bootstrap Pure-Core Points Ledger (TypeScript) + Test Harness",
       "ticket": ".factory/tickets/rung1_points_ledger.md",
       "receipt": ".factory/receipts/rung1_RECEIPT.md",
       "claimed_by": "glm-builder",
       "opened": "2026-12-11T16:08:35.782561+00:00",
       "claimed_at": "2026-12-11T16:10:31.284440+00:00",
-      "landed_at": null,
-      "commit": null,
+      "landed_at": "2026-12-11T16:19:40.251966+00:00",
+      "commit": "92298dc",
       "files": [
         "package.json",
         "src/core/points.ts",
