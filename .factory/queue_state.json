@@ -21,22 +21,27 @@
       ]
     },
     "rung2": {
-      "status": "IN_PROGRESS",
+      "status": "LANDED",
       "title": "Phone-Reachable Web Shell (LAN server for the points ledger)",
       "ticket": ".factory/tickets/rung2_web_shell.md",
       "receipt": ".factory/receipts/rung2_RECEIPT.md",
       "claimed_by": "glm-builder",
       "opened": "2026-12-11T16:21:10.228186+00:00",
       "claimed_at": "2026-12-11T16:22:54.052285+00:00",
-      "landed_at": null,
-      "commit": null,
+      "landed_at": "2026-12-11T16:30:00+00:00",
+      "commit": "2dc4f41",
       "files": [
         "src/server.ts",
-        "src/server.test.ts"
+        "src/server.test.ts",
+        "tsconfig.json",
+        "package.json",
+        "package-lock.json"
       ]
     }
   },
-  "infra_notes": [],
+  "infra_notes": [
+    "ASK (rule 6, rung2): installed @types/node@^26.6.12 as devDependency \u2014 measured wall: tsc 7.0.2 failed with TS2591 \"Cannot find name 'node:http'/'url'/'process'\" (src/server.ts imports node builtins); additive only, no existing pin changed, zero npm runtime deps in src/server.ts. Also added allowImportingTsExtensions + explicit .ts import for node v26 native TS (ERR_MODULE_NOT_FOUND measured on extensionless relative import)."
+  ],
   "rules": [
     "one ticket at a time; claim by setting claimed_by + updating queue_state.json in the same commit as the work",
     "RED-first gates: the negative leg must be shown RED before the fix is trusted",
