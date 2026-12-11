@@ -19,6 +19,21 @@
         "src/core/points.ts",
         "src/core/points.test.ts"
       ]
+    },
+    "rung2": {
+      "status": "IN_PROGRESS",
+      "title": "Phone-Reachable Web Shell (LAN server for the points ledger)",
+      "ticket": ".factory/tickets/rung2_web_shell.md",
+      "receipt": ".factory/receipts/rung2_RECEIPT.md",
+      "claimed_by": "glm-builder",
+      "opened": "2026-12-11T16:21:10.228186+00:00",
+      "claimed_at": "2026-12-11T16:22:54.052285+00:00",
+      "landed_at": null,
+      "commit": null,
+      "files": [
+        "src/server.ts",
+        "src/server.test.ts"
+      ]
     }
   },
   "infra_notes": [],
