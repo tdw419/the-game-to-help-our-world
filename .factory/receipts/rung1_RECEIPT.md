@@ -87,4 +87,5 @@ npm test
 - 6e60521 claim (IN_PROGRESS)
 - 1266415 RED: harness + tests, suite failing
 - 92298dc GREEN: implementation, 6/6 pass, tsc clean
-- <landing> LANDED: this receipt + queue_state (rung1 commit field = 92298dc)
+- 73524ac LANDED: this receipt + queue_state (rung1 commit field = 92298dc)
+- 42908d3 follow-up: law-test source read via vitest ?raw (no semantics changed; final gate 6/6 at this HEAD)
