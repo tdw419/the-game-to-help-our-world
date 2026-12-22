@@ -50,7 +50,7 @@ describe('points ledger', () => {
   it('enforces the two-ledger law: closed export allowlist, no cash/usd/convert/transfer surface', () => {
     // Closed allowlist: exactly these exports, nothing else.
     expect(Object.keys(points).sort()).toEqual(
-      ['addPoints', 'createLedger', 'getMissionPoints', 'getTotal'].sort(),
+      ['addPoints', 'createLedger', 'getMissionPoints', 'getMissions', 'getTotal'].sort(),
     );
 
     // No fiat/cash/conversion/transfer vocabulary anywhere in the module source.
@@ -83,6 +83,28 @@ describe('points ledger', () => {
 
     // a different mission's streak is independent
     expect(points.getMissionPoints(ledger, MISSION_B).streak).toBe(0);
+  });
+
+  it('getMissions returns the missions.md catalog: ids accepted by addPoints, caps in 3–30, JSON-ready', () => {
+    const missions = points.getMissions();
+    expect(missions.length).toBe(12);
+
+    // every catalog id is accepted by the ledger, at exactly its canonical cap
+    let ledger = points.createLedger();
+    for (const m of missions) {
+      expect(m.id.length).toBeGreaterThan(0);
+      expect(m.title.length).toBeGreaterThan(0);
+      expect(m.verification.length).toBeGreaterThan(0);
+      expect(m.category.length).toBeGreaterThan(0);
+      expect(m.points).toBeGreaterThanOrEqual(3);
+      expect(m.points).toBeLessThanOrEqual(30);
+      ledger = points.addPoints(ledger, m.id, m.points, DAY_1);
+    }
+    expect(points.getTotal(ledger)).toBe(missions.reduce((s, m) => s + m.points, 0));
+
+    // plain-JSON round trip, stable order across calls
+    expect(JSON.parse(JSON.stringify(missions))).toEqual(missions);
+    expect(points.getMissions()).toEqual(missions);
   });
 
   it('ledger state is plain-JSON serializable and round-trips losslessly', () => {

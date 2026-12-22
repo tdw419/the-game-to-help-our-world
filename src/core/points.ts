@@ -22,21 +22,36 @@ export interface MissionSummary {
   streak: number; // consecutive-day streak ending at this mission's latest day
 }
 
-// Known mission set, drawn from missions.md point values (3–30).
-const KNOWN_MISSIONS: Readonly<Record<string, number>> = {
-  'report-injured-wildlife': 3,
-  'add-alt-text-social-images': 3,
-  'share-mental-health-resources': 5,
-  'check-in-on-someone-struggling': 8,
-  'clean-up-nature-debris': 8,
-  'learn-sign-language-phrases': 8,
-  'document-failure-lessons': 10,
-  'advocate-wheelchair-accessibility': 10,
-  'volunteer-animal-shelter': 15,
-  'create-wildlife-garden': 15,
-  'learn-first-aid': 30,
-  'create-tools-helping-others': 30,
-};
+export interface MissionInfo {
+  id: string;
+  title: string;
+  points: number; // canonical cap from missions.md (3–30 idiom)
+  verification: string;
+  category: string;
+}
+
+// Mission catalog, drawn from missions.md — single source of truth; the
+// KNOWN_MISSIONS cap table below is derived from this table.
+const MISSION_CATALOG: readonly MissionInfo[] = [
+  { id: 'report-injured-wildlife', title: 'Report injured wildlife to authorities', points: 3, verification: 'honor system', category: 'Animal & Wildlife Care' },
+  { id: 'add-alt-text-social-images', title: 'Add alt-text to your social media images', points: 3, verification: 'screenshot', category: 'Accessibility & Inclusion' },
+  { id: 'share-mental-health-resources', title: 'Share mental health resources appropriately', points: 5, verification: 'link', category: 'Mental Health & Emotional Support' },
+  { id: 'check-in-on-someone-struggling', title: 'Check in on someone struggling', points: 8, verification: 'honor system', category: 'Mental Health & Emotional Support' },
+  { id: 'clean-up-nature-debris', title: 'Clean up harmful debris from nature areas', points: 8, verification: 'photo', category: 'Animal & Wildlife Care' },
+  { id: 'learn-sign-language-phrases', title: 'Learn basic sign language phrases', points: 8, verification: 'video demonstration', category: 'Accessibility & Inclusion' },
+  { id: 'document-failure-lessons', title: 'Document and share failure lessons', points: 10, verification: 'reflection', category: 'Innovation & Problem-Solving' },
+  { id: 'advocate-wheelchair-accessibility', title: 'Advocate for wheelchair accessibility', points: 10, verification: 'documentation', category: 'Accessibility & Inclusion' },
+  { id: 'volunteer-animal-shelter', title: 'Volunteer at animal shelters', points: 15, verification: 'org confirmation', category: 'Animal & Wildlife Care' },
+  { id: 'create-wildlife-garden', title: 'Create wildlife-friendly garden spaces', points: 15, verification: 'photo', category: 'Animal & Wildlife Care' },
+  { id: 'learn-first-aid', title: 'Learn CPR or first aid', points: 30, verification: 'certificate', category: 'Emergency Preparedness & Response' },
+  { id: 'create-tools-helping-others', title: 'Create tools that help others help others', points: 30, verification: 'usage proof', category: 'Innovation & Problem-Solving' },
+];
+
+// Known mission set, derived from the catalog above (missions.md point values,
+// 3–30 idiom) — the catalog is the single source of truth.
+const KNOWN_MISSIONS: Readonly<Record<string, number>> = Object.fromEntries(
+  MISSION_CATALOG.map((m) => [m.id, m.points]),
+);
 
 const MIN_AMOUNT = 3;
 const MAX_AMOUNT = 30;
@@ -118,4 +133,10 @@ export function getMissionPoints(ledger: LedgerState, missionId: string): Missio
     points: entries.reduce((sum, e) => sum + e.amount, 0),
     streak: missionStreak(entries),
   };
+}
+
+// The full mission catalog: id, display title, canonical point cap,
+// verification method, and category (missions.md idiom). Pure, JSON-ready.
+export function getMissions(): MissionInfo[] {
+  return [...MISSION_CATALOG];
 }
