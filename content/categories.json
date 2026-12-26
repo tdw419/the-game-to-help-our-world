@@ -38,5 +38,29 @@
     "stratum": "cyan",
     "icon": "🔧",
     "order": 5
+  },
+  {
+    "id": "transportation",
+    "title": "Transportation & Mobility Support",
+    "description": "Rides, transit help, and accessible mobility for neighbors.",
+    "stratum": "cyan",
+    "icon": "🚗",
+    "order": 6
+  },
+  {
+    "id": "health-wellness",
+    "title": "Health & Wellness Support",
+    "description": "Walking groups, healthy habits, and preventive health.",
+    "stratum": "green",
+    "icon": "🏥",
+    "order": 7
+  },
+  {
+    "id": "digital-equity",
+    "title": "Digital Equity & Literacy",
+    "description": "Tech tutoring, device access, and bridging the digital divide.",
+    "stratum": "purple",
+    "icon": "📱",
+    "order": 8
   }
 ]

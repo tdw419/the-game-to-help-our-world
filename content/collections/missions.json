@@ -1,14 +1,338 @@
 [
-  { "id": "report-injured-wildlife", "title": "Report injured wildlife to authorities", "points": 3, "verification": "honor system", "category": "animal-wildlife" },
-  { "id": "add-alt-text-social-images", "title": "Add alt-text to your social media images", "points": 3, "verification": "screenshot", "category": "accessibility" },
-  { "id": "share-mental-health-resources", "title": "Share mental health resources appropriately", "points": 5, "verification": "link", "category": "mental-health" },
-  { "id": "check-in-on-someone-struggling", "title": "Check in on someone struggling", "points": 8, "verification": "honor system", "category": "mental-health" },
-  { "id": "clean-up-nature-debris", "title": "Clean up harmful debris from nature areas", "points": 8, "verification": "photo", "category": "animal-wildlife" },
-  { "id": "learn-sign-language-phrases", "title": "Learn basic sign language phrases", "points": 8, "verification": "video demonstration", "category": "accessibility" },
-  { "id": "document-failure-lessons", "title": "Document and share failure lessons", "points": 10, "verification": "reflection", "category": "innovation" },
-  { "id": "advocate-wheelchair-accessibility", "title": "Advocate for wheelchair accessibility", "points": 10, "verification": "documentation", "category": "accessibility" },
-  { "id": "volunteer-animal-shelter", "title": "Volunteer at animal shelters", "points": 15, "verification": "org confirmation", "category": "animal-wildlife" },
-  { "id": "create-wildlife-garden", "title": "Create wildlife-friendly garden spaces", "points": 15, "verification": "photo", "category": "animal-wildlife" },
-  { "id": "learn-first-aid", "title": "Learn CPR or first aid", "points": 30, "verification": "certificate", "category": "emergency" },
-  { "id": "create-tools-helping-others", "title": "Create tools that help others help others", "points": 30, "verification": "usage proof", "category": "innovation" }
+  {
+    "id": "report-injured-wildlife",
+    "title": "Report injured wildlife to authorities",
+    "points": 3,
+    "verification": "honor system",
+    "category": "animal-wildlife"
+  },
+  {
+    "id": "foster-animals-for-shelters",
+    "title": "Foster animals for shelters",
+    "points": 20,
+    "verification": "org confirmation",
+    "category": "animal-wildlife"
+  },
+  {
+    "id": "create-wildlife-garden",
+    "title": "Create wildlife-friendly garden spaces",
+    "points": 15,
+    "verification": "photo",
+    "category": "animal-wildlife"
+  },
+  {
+    "id": "clean-up-nature-debris",
+    "title": "Clean up harmful debris from nature areas",
+    "points": 8,
+    "verification": "photo",
+    "category": "animal-wildlife"
+  },
+  {
+    "id": "volunteer-animal-shelter",
+    "title": "Volunteer at animal shelters",
+    "points": 15,
+    "verification": "org confirmation",
+    "category": "animal-wildlife"
+  },
+  {
+    "id": "educate-others-about-responsible-pet-ownership",
+    "title": "Educate others about responsible pet ownership",
+    "points": 10,
+    "verification": "peer attestation",
+    "category": "animal-wildlife"
+  },
+  {
+    "id": "check-in-on-someone-struggling",
+    "title": "Check in on someone struggling",
+    "points": 8,
+    "verification": "honor system",
+    "category": "mental-health"
+  },
+  {
+    "id": "share-mental-health-resources",
+    "title": "Share mental health resources appropriately",
+    "points": 5,
+    "verification": "link",
+    "category": "mental-health"
+  },
+  {
+    "id": "practice-active-listening-without-giving-advice",
+    "title": "Practice active listening without giving advice",
+    "points": 10,
+    "verification": "peer attestation",
+    "category": "mental-health"
+  },
+  {
+    "id": "create-calm-spaces-in-stressful-environments",
+    "title": "Create calm spaces in stressful environments",
+    "points": 12,
+    "verification": "photo",
+    "category": "mental-health"
+  },
+  {
+    "id": "learn-mental-health-first-aid",
+    "title": "Learn mental health first aid",
+    "points": 25,
+    "verification": "certificate",
+    "category": "mental-health"
+  },
+  {
+    "id": "reduce-stigma-through-respectful-conversation",
+    "title": "Reduce stigma through respectful conversation",
+    "points": 8,
+    "verification": "reflection",
+    "category": "mental-health"
+  },
+  {
+    "id": "add-alt-text-social-images",
+    "title": "Add alt-text to your social media images",
+    "points": 3,
+    "verification": "screenshot",
+    "category": "accessibility"
+  },
+  {
+    "id": "advocate-wheelchair-accessibility",
+    "title": "Advocate for wheelchair accessibility",
+    "points": 10,
+    "verification": "documentation",
+    "category": "accessibility"
+  },
+  {
+    "id": "learn-sign-language-phrases",
+    "title": "Learn basic sign language phrases",
+    "points": 8,
+    "verification": "video demonstration",
+    "category": "accessibility"
+  },
+  {
+    "id": "create-large-print-versions-of-community-documents",
+    "title": "Create large-print versions of community documents",
+    "points": 12,
+    "verification": "photo",
+    "category": "accessibility"
+  },
+  {
+    "id": "ensure-events-have-accessibility-options",
+    "title": "Ensure events have accessibility options",
+    "points": 15,
+    "verification": "documentation",
+    "category": "accessibility"
+  },
+  {
+    "id": "include-diverse-voices-in-discussions",
+    "title": "Include diverse voices in discussions",
+    "points": 5,
+    "verification": "reflection",
+    "category": "accessibility"
+  },
+  {
+    "id": "learn-first-aid",
+    "title": "Learn CPR or first aid",
+    "points": 30,
+    "verification": "certificate",
+    "category": "emergency"
+  },
+  {
+    "id": "create-neighborhood-emergency-contact-list",
+    "title": "Create neighborhood emergency contact list",
+    "points": 20,
+    "verification": "documentation",
+    "category": "emergency"
+  },
+  {
+    "id": "donate-emergency-supplies",
+    "title": "Donate emergency supplies",
+    "points": 15,
+    "verification": "receipt",
+    "category": "emergency"
+  },
+  {
+    "id": "help-during-weather-emergencies",
+    "title": "Help during weather emergencies",
+    "points": 20,
+    "verification": "peer attestation",
+    "category": "emergency"
+  },
+  {
+    "id": "maintain-emergency-kit-for-others",
+    "title": "Maintain emergency kit for others",
+    "points": 10,
+    "verification": "photo",
+    "category": "emergency"
+  },
+  {
+    "id": "share-emergency-preparedness-knowledge",
+    "title": "Share emergency preparedness knowledge",
+    "points": 8,
+    "verification": "link",
+    "category": "emergency"
+  },
+  {
+    "id": "give-rides-to-medical-appointments",
+    "title": "Give rides to medical appointments",
+    "points": 15,
+    "verification": "peer attestation",
+    "category": "transportation"
+  },
+  {
+    "id": "help-elderly-with-public-transportation",
+    "title": "Help elderly with public transportation",
+    "points": 10,
+    "verification": "honor system",
+    "category": "transportation"
+  },
+  {
+    "id": "organize-carpools-for-events",
+    "title": "Organize carpools for events",
+    "points": 12,
+    "verification": "peer attestation",
+    "category": "transportation"
+  },
+  {
+    "id": "maintain-bikes-for-community-bike-share",
+    "title": "Maintain bikes for community bike share",
+    "points": 15,
+    "verification": "photo",
+    "category": "transportation"
+  },
+  {
+    "id": "create-walking-maps-for-safe-routes",
+    "title": "Create walking maps for safe routes",
+    "points": 20,
+    "verification": "documentation",
+    "category": "transportation"
+  },
+  {
+    "id": "support-accessible-transportation-advocacy",
+    "title": "Support accessible transportation advocacy",
+    "points": 8,
+    "verification": "documentation",
+    "category": "transportation"
+  },
+  {
+    "id": "invent-solution-to-local-problem",
+    "title": "Invent solution to local problem",
+    "points": 25,
+    "verification": "documentation",
+    "category": "innovation"
+  },
+  {
+    "id": "optimize-existing-community-process",
+    "title": "Optimize existing community process",
+    "points": 20,
+    "verification": "documentation",
+    "category": "innovation"
+  },
+  {
+    "id": "create-tools-helping-others",
+    "title": "Create tools that help others help others",
+    "points": 30,
+    "verification": "usage proof",
+    "category": "innovation"
+  },
+  {
+    "id": "document-failure-lessons",
+    "title": "Document and share failure lessons",
+    "points": 10,
+    "verification": "reflection",
+    "category": "innovation"
+  },
+  {
+    "id": "prototype-accessibility-improvements",
+    "title": "Prototype accessibility improvements",
+    "points": 20,
+    "verification": "documentation",
+    "category": "innovation"
+  },
+  {
+    "id": "bridge-communication-gaps-in-community",
+    "title": "Bridge communication gaps in community",
+    "points": 15,
+    "verification": "peer attestation",
+    "category": "innovation"
+  },
+  {
+    "id": "organize-walking-groups",
+    "title": "Organize walking groups",
+    "points": 15,
+    "verification": "peer attestation",
+    "category": "health-wellness"
+  },
+  {
+    "id": "share-healthy-recipes-with-neighbors",
+    "title": "Share healthy recipes with neighbors",
+    "points": 5,
+    "verification": "photo",
+    "category": "health-wellness"
+  },
+  {
+    "id": "create-medication-reminder-systems-for-others",
+    "title": "Create medication reminder systems for others",
+    "points": 10,
+    "verification": "peer attestation",
+    "category": "health-wellness"
+  },
+  {
+    "id": "promote-preventive-health-screenings",
+    "title": "Promote preventive health screenings",
+    "points": 8,
+    "verification": "link",
+    "category": "health-wellness"
+  },
+  {
+    "id": "support-addiction-recovery-efforts",
+    "title": "Support addiction recovery efforts",
+    "points": 20,
+    "verification": "org confirmation",
+    "category": "health-wellness"
+  },
+  {
+    "id": "teach-stress-reduction-techniques",
+    "title": "Teach stress-reduction techniques",
+    "points": 12,
+    "verification": "peer attestation",
+    "category": "health-wellness"
+  },
+  {
+    "id": "teach-seniors-technology-skills",
+    "title": "Teach seniors technology skills",
+    "points": 15,
+    "verification": "peer attestation",
+    "category": "digital-equity"
+  },
+  {
+    "id": "donate-working-devices-to-those-in-need",
+    "title": "Donate working devices to those in need",
+    "points": 20,
+    "verification": "receipt",
+    "category": "digital-equity"
+  },
+  {
+    "id": "create-simple-how-to-guides-for-common-tech-tasks",
+    "title": "Create simple how-to guides for common tech tasks",
+    "points": 10,
+    "verification": "documentation",
+    "category": "digital-equity"
+  },
+  {
+    "id": "help-others-access-government-services-online",
+    "title": "Help others access government services online",
+    "points": 12,
+    "verification": "peer attestation",
+    "category": "digital-equity"
+  },
+  {
+    "id": "set-up-internet-access-for-underserved-areas",
+    "title": "Set up internet access for underserved areas",
+    "points": 25,
+    "verification": "documentation",
+    "category": "digital-equity"
+  },
+  {
+    "id": "bridge-language-barriers-with-translation-apps",
+    "title": "Bridge language barriers with translation apps",
+    "points": 8,
+    "verification": "peer attestation",
+    "category": "digital-equity"
+  }
 ]

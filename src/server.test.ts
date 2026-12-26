@@ -43,7 +43,7 @@ describe('web shell server', () => {
     const json = (await res.json()) as {
       missions: { id: string; title: string; points: number; verification: string; category: string }[];
     };
-    expect(json.missions).toHaveLength(12);
+    expect(json.missions).toHaveLength(48); // full canonical catalog
     for (const m of json.missions) {
       expect(typeof m.id).toBe('string');
       expect(m.title.length).toBeGreaterThan(0);
@@ -112,7 +112,7 @@ describe('web shell server', () => {
       missions: { id: string; title: string; points: number; earned: number; streak: number }[];
     };
     expect(json.total).toBe(19);
-    expect(json.missions).toHaveLength(12);
+    expect(json.missions).toHaveLength(48); // full canonical catalog
 
     const seeded = json.missions.find((m) => m.id === 'clean-up-nature-debris');
     expect(seeded?.earned).toBe(8);

@@ -40,7 +40,9 @@
         "video demonstration",
         "org confirmation",
         "certificate",
-        "usage proof"
+        "usage proof",
+        "peer attestation",
+        "receipt"
       ]
     },
     "category": {

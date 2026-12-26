@@ -87,7 +87,7 @@ describe('points ledger', () => {
 
   it('getMissions returns the missions.md catalog: ids accepted by addPoints, caps in 3–30, JSON-ready', () => {
     const missions = points.getMissions();
-    expect(missions.length).toBe(12);
+    expect(missions.length).toBe(48); // full canonical missions.md catalog (8 categories × 6)
 
     // every catalog id is accepted by the ledger, at exactly its canonical cap
     let ledger = points.createLedger();
