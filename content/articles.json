@@ -56,5 +56,20 @@
       "rules"
     ],
     "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "anti-coercion-covenant",
+    "slug": "anti-coercion-covenant",
+    "title": "The Anti-Coercion Covenant",
+    "category": "mental-health",
+    "summary": "What this game will never be used for: no point fines, no compliance scores, no housing tied to play. What the code enforces today, and what policy binds until its code gate lands.",
+    "body": "## The promise\n\nThe Game to Help Our World measures voluntary stewardship. It is built so it **cannot** be repurposed as a compliance or social-credit system \u2014 not by an operator, landlord, agency, or community. Here is exactly how much of that promise is enforced where, today.\n\n## Enforced in code, today\n\n- **No point fines.** The ledger is append-only and positive-only (`src/core/points.ts`): amounts must be positive and within each mission's canonical 3\u201330 cap. There is no deduction path in the core.\n- **No compliance export.** The core's export surface is a closed allowlist; there is no institutional lookup or \"compliance report\" endpoint. The ledger lives with the player (local-first storage).\n- **No money-surface vocabulary.** A build-time validator blocks financial-conversion language in all published content (Two-Ledger Law).\n\n## Binding policy now, code gates on the roadmap\n\nThese rules are binding design constraints today (documented and public in Git); their automated gates are on the roadmap and land as work items, not before:\n\n- **No housing or benefits tied to play.** Lease tenure is legally independent of game participation, points, or milestones. No resident can ever be penalized or evicted for not playing.\n- **No rewards for policing.** Reporting a problem earns zero points, streaks, or badges; the published rules already state this, and a build-time gate against bounty-style missions is planned.\n- **No bought status.** Donation-type missions will be hard-capped (the 20% weekly Usha cap) so spending money cannot purchase rank \u2014 arriving with the phase-2 core work.\n- **No leaderboards over people.** Progress is measured only against your own baseline; the game never ranks residents against each other.\n\n## Your exit is free\n\nSkipping the game, pausing, or quitting costs you nothing \u2014 not housing, not benefits, not standing in the community.\n\n## Why we can promise the rest\n\nEvery rule above is public in the Git history, the project stays forkable, and each policy line graduates into a code gate as the roadmap lands it \u2014 in the open, never retroactively.",
+    "status": "published",
+    "tags": [
+      "governance",
+      "constitution",
+      "ethics"
+    ],
+    "updatedAt": "2026-12-26"
   }
 ]
