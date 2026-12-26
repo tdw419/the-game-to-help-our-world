@@ -7,7 +7,10 @@
     "summary": "Why game points remain strictly non-financial civic status, enforced at compile time.",
     "body": "## Core Principle\n\nGame points measure real-world positive stewardship and consecutive-day streaks.\n\n- **Canonical caps:** Every mission awards an integer between `3` and `30` points.\n- **Status only:** Points never represent currency, market value, or portable balances.\n- **Compile-time enforcement:** GlyphPress validates every PR against policy rules before GitHub Pages or Geometry OS tiles are published.",
     "status": "published",
-    "tags": ["governance", "rules"],
+    "tags": [
+      "governance",
+      "rules"
+    ],
     "updatedAt": "2026-12-26"
   },
   {
@@ -15,10 +18,43 @@
     "slug": "how-missions-work",
     "title": "How Missions & Streaks Work",
     "category": "accessibility",
-    "summary": "Small 3–30 point caps, open verification styles, and consecutive-day streaks stored privately on your device.",
+    "summary": "Small 3\u201330 point caps, open verification styles, and consecutive-day streaks stored privately on your device.",
     "body": "## Tap-to-Log Stewardship\n\nEvery mission in the catalog carries a small canonical point cap (`3` to `30`) and a transparent verification method ranging from `honor system` to `certificate`.\n\n- **Pure-core ledger:** Points are append-only and never decrease.\n- **Daily streaks:** Logging the same mission on consecutive calendar days grows your streak; logging twice on the same day adds points while keeping the streak steady.\n- **Privacy first:** On the static site, your ledger lives locally on your device.",
     "status": "published",
-    "tags": ["guide", "missions"],
+    "tags": [
+      "guide",
+      "missions"
+    ],
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "accountability-101",
+    "slug": "accountability-101",
+    "title": "Accountability 101",
+    "category": "mental-health",
+    "summary": "How self-reports, flags, the Response Ladder, and restorative actions work \u2014 correction over shame, with a way back for everyone.",
+    "body": "## Why this exists\n\nWe're here to **correct behavior and reduce harm**, not to shame people.\n\n1. **Safety first, dignity always.**\n2. **Honesty earns help.** Self-reporting brings leniency and a clear path to repair.\n3. **No punishment economy.** Reports and penalties never earn points, clout, or badges.\n4. **Proportional & reversible.** Consequences match impact and lift once repairs are done.\n5. **Evidence over pile-ons.**\n\n## If you made a mistake (self-report)\n\n1. Open the item or DM \u2192 **More \u2192 Self-Report**.\n2. Say what happened, who was affected, and what you've already fixed.\n3. Pick a **restorative action**.\n\nSelf-reports within **48 hours** get reduced penalties \u2014 often a Nudge instead of a Throttle when the repair is done promptly.\n\n## If you witnessed harm\n\nUse **Flag \u2192 Reason** with evidence (link/screenshot) or a one-line attestation. Keep it factual. Reporting gives **no points** \u2014 and false or harassing reports are themselves violations.\n\n## The Response Ladder (lightest effective step)\n\n1. **Nudge** \u2014 private message + rule link + one-click fix.\n2. **Throttle** \u2014 temporary limits (slower posting, limited DMs, mission-creation cooldown).\n3. **Removal** \u2014 take down harmful items; severe/repeat harm may suspend, always paired with a path back when appropriate.\n\nIncidents are scored 1\u201310 (impact, scope, intent, repairability): **1\u20133 Nudge, 4\u20136 Throttle, 7\u201310 Removal + restorative plan**. Threats, doxxing, or hate may skip ahead.\n\n## Restorative actions (the way back)\n\nApology \u00b7 Undo/Correct \u00b7 Make-Good Mission \u00b7 Learning Module \u00b7 Community Service Credit. Completing one can lift limits early.\n\n## Appeals\n\nTap **Appeal** within **7 days** with any missing context; a different Steward reviews, usually within **72 hours**.",
+    "status": "published",
+    "tags": [
+      "governance",
+      "accountability",
+      "rules"
+    ],
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "how-players-level-up",
+    "slug": "how-players-level-up",
+    "title": "How Players Level Up",
+    "category": "innovation",
+    "summary": "Real-world stewardship unlocks progressively richer participation: AI training \u2192 community chat \u2192 random chat \u2192 developer access.",
+    "body": "## The ladder\n\nParticipation tiers in The Game to Help Our World unlock through real-world positive action:\n\n1. **AI Training** \u2014 start here: contribute verified mission data and help improve the system.\n2. **Community Chat** \u2014 talk with fellow players about missions, verification, and local projects.\n3. **Random Chat** \u2014 broader social spaces, unlocked by sustained trusted participation.\n4. **Developer Access** \u2014 help govern the mission catalog and shape the rules themselves.\n\n## What levels are \u2014 and are not\n\n- Levels are **status only**. Points never become money, and the Two-Ledger Law means there is no exchange rate and no player-to-player movement of points.\n- Real bill-money assistance flows **funder \u2192 501(c)(3) \u2192 paid directly to landlord/utility** \u2014 never through the points ledger.\n- Lease and housing tenure are **completely independent** of game participation: no resident is ever penalized for not playing.\n\n## How to climb\n\nLog missions you actually completed (honesty first \u2014 see Accountability 101), keep daily streaks going, and choose verification-backed missions when you can. Points caps follow the canonical idiom: every mission is worth **3\u201330 points**.",
+    "status": "published",
+    "tags": [
+      "progression",
+      "levels",
+      "rules"
+    ],
     "updatedAt": "2026-12-26"
   }
 ]
