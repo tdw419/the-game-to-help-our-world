@@ -435,3 +435,31 @@ A: Under‑review items are de‑ranked (less prominent) until resolved.
 ---
 
 *Last updated: v1.0*
+
+---
+
+## Halakhic grounding (corpus-verified constraint table)
+
+Every mechanic above now has a verified source lineage. Full grounding with
+verbatim quotations, counter-traditions, and verified absences lives in the
+companion doc `docs/Punishment System - Halakhic Grounding and Constraint
+Table.md` (corpus gate: 21/21 quotes verified, 0 fabricated). Summary:
+
+| # | Mechanic | Grounding | Game rule |
+|---|----------|-----------|-----------|
+| C1 | Self-report halves penalty; honesty badge | viduy/teshuvah (seg_882, seg_902, seg_243) | Confession is the required act; late confession accepted; reward is STATUS (badge/rank), never currency |
+| C2 | Restoration path (apology, make-good) | appeasement law (seg_253, seg_254) | Restoration is the completion condition — restitution alone does not close the case |
+| C3 | False-report penalty (-50/-100) | zomemim law (seg_532, seg_895, seg_1689) | Penalty mirrors intended harm; may stack when harm already landed |
+| C4 | Proportionality (harm score) | mida k'neged mida (seg_8821) | Scale penalties to measured harm |
+| C5 | Response ladder nudge→throttle→removal | private correction first (seg_490, seg_3623) | Private, no-humiliation correction FIRST; public action only after private fails |
+| C6 | Appeals (different steward reviews) | majority rule (seg_6414, seg_7130) | Majority-rule re-review grounded; steward protocol interpretive |
+| C7 | Claw back fraudulent points | hashavat gzeilah (seg_3473) | Return duty absolute; survives victim's waiver; apology does not substitute |
+| C8 | Transparency; rules public and auditable | mishpat echad (seg_2095) | One law for all users in adjudication |
+| C9 | Anonymous reporting (default) | named deviation (seg_490, seg_350) | Anonymous report = lead for prevention (de-rank), never a verdict; verdicts need identified, upheld testimony |
+| C10 | No rewards for reporting | no corpus analog | [INTERPRETIVE] game-design decision, outside corpus scope |
+
+Known ingestion gaps that currently have NO grounding: repeat-offender
+escalation law (Bavli Yoma 86b–87a) and the famous zomemim phrasing
+"כשם שמחייבין כך מזייפין" (Bavli Makot 2b) — the doctrines are attested via
+Rambam/Tosefta citations, but the classic formulations are absent from the
+held corpus slices. See the companion doc's "Verified absences" section.

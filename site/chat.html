@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Rulebook — Game to Help Our World</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #10241c; color: #f2f7f4; }
+  main { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
+  nav.cms-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.82rem; }
+  nav.cms-nav a { color: #b9d6c7; text-decoration: none; padding: 0.3rem 0.6rem;
+                  border-radius: 0.5rem; background: #173327; border: 1px solid #28513e; }
+  nav.cms-nav a:hover { border-color: #ffd479; color: #f2f7f4; }
+  nav.cms-nav a.active { background: #2c5a44; color: #f2f7f4; border-color: #4f9473; font-weight: 600; }
+  nav.cms-nav a.admin { color: #ffd479; }
+  h1 { font-size: 1.5rem; line-height: 1.3; margin: 0; }
+  .subtitle { font-size: 0.88rem; color: #b9d6c7; margin: -0.4rem 0 0; line-height: 1.45; }
+  .status-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: #9fc4b2; }
+  .pill { background: #173327; border: 1px solid #28513e; padding: 0.25rem 0.55rem; border-radius: 999px; }
+  .pill.gold { border-color: #7d6736; color: #ffd479; }
+  form.ask-form { display: flex; gap: 0.5rem; }
+  form.ask-form input {
+    flex: 1; padding: 0.75rem 0.9rem; border-radius: 0.75rem; border: 1px solid #356951;
+    background: #173327; color: #f2f7f4; font-size: 1rem;
+  }
+  form.ask-form input:focus { outline: 2px solid #ffd479; border-color: #ffd479; }
+  form.ask-form button {
+    padding: 0.75rem 1.15rem; border-radius: 0.75rem; border: 0; background: #ffd479;
+    color: #10241c; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+  }
+  form.ask-form button:hover { background: #ffe19e; }
+  .starters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .starter-btn {
+    background: #173327; color: #d7ebe0; border: 1px solid #28513e; border-radius: 0.65rem;
+    padding: 0.35rem 0.65rem; font-size: 0.8rem; cursor: pointer; text-align: left;
+  }
+  .starter-btn:hover { border-color: #ffd479; color: #ffd479; }
+  #feed { display: grid; gap: 1rem; }
+  .turn { background: #173327; border: 1px solid #28513e; border-radius: 1rem; padding: 1rem; display: grid; gap: 0.75rem; }
+  .turn .q { font-weight: 700; color: #ffd479; font-size: 0.98rem; }
+  .turn .summary { line-height: 1.5; font-size: 0.95rem; }
+  .constraints-list { display: grid; gap: 0.55rem; }
+  .constraint-card {
+    background: #10241c; border-left: 3px solid #ffd479; border-radius: 0.5rem;
+    padding: 0.65rem 0.8rem; font-size: 0.86rem; display: grid; gap: 0.25rem;
+  }
+  .constraint-card .head { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .badge {
+    font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 0.35rem;
+    background: #2c5a44; color: #f2f7f4;
+  }
+  .badge.gold { background: #ffd479; color: #10241c; }
+  .badge.corpus { background: #1f4434; color: #9fc4b2; font-family: ui-monospace, monospace; font-weight: 500; }
+  .hebrew-block {
+    direction: rtl; text-align: right; background: #10241c; border: 1px solid #28513e;
+    border-radius: 0.6rem; padding: 0.65rem 0.85rem; font-size: 1.05rem; line-height: 1.6;
+    color: #fff3d1;
+  }
+  .hebrew-meta { direction: ltr; text-align: left; font-size: 0.74rem; color: #9fc4b2; margin-top: 0.3rem; }
+  details.passages { background: #10241c; border: 1px solid #234736; border-radius: 0.6rem; padding: 0.55rem 0.75rem; }
+  details.passages summary { cursor: pointer; font-size: 0.82rem; color: #b9d6c7; font-weight: 600; }
+  .passage { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid #1d3c2e; font-size: 0.83rem; }
+  .passage .phead { color: #ffd479; font-weight: 600; margin-bottom: 0.25rem; }
+  .passage pre {
+    margin: 0; white-space: pre-wrap; font-family: inherit; line-height: 1.45; color: #dbece3;
+  }
+  .citations { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.75rem; color: #9fc4b2; }
+  .cms-footer { font-size: 0.78rem; color: #9fc4b2; text-align: center; margin-top: 1rem; }
+  .cms-footer a { color: #b9d6c7; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="cms-nav" aria-label="Site navigation">
+    <a href="./index.html">Play</a>
+    <a href="./portal.html">Hub</a>
+    <a href="./collections/missions.html">Missions</a>
+    <a href="./articles/two-ledger-law.html">Rules</a>
+    <a class="active" href="./chat.html">Ask</a>
+    <a class="admin" href="./admin/index.html">Admin</a>
+    <a href="./geos/pixel_page_spec.json">GeOS</a>
+  </nav>
+
+  <h1>Ask the Game Rulebook &amp; Theology Tutor</h1>
+  <p class="subtitle">
+    Zero-fabrication static RAG over the verified game rules, binding constraints, and
+    corpus-grounded halakhic receipts. Every answer is retrieved verbatim with exact citations
+    — English or Hebrew, zero server, works offline.
+  </p>
+
+  <div class="status-bar" id="status-bar">
+    <span class="pill gold">Loading static index…</span>
+  </div>
+
+  <form class="ask-form" id="ask-form">
+    <input id="ask-input" type="text" autocomplete="off"
+           placeholder="Ask about rules, caps, appeals, C2, M8, seg_532, or Hebrew terms…"
+           aria-label="Ask a question about the game">
+    <button type="submit">Ask</button>
+  </form>
+
+  <div class="starters" id="starters" aria-label="Starter questions"></div>
+  <section id="feed" aria-live="polite"></section>
+
+  <div class="cms-footer">
+    Tier 1 Static RAG &middot; Grounded in <code>judaism_llm</code> ChromaDB corpus &middot;
+    <a href="./data/chat_index.json">chat_index.json</a> &middot;
+    <a href="./index.html">Back to Play</a>
+  </div>
+</main>
+
+<script type="module">
+  import { answerQuestion, createRetriever, detectWebGPU } from './chat.js';
+
+  const statusBar = document.getElementById('status-bar');
+  const startersEl = document.getElementById('starters');
+  const feedEl = document.getElementById('feed');
+  const formEl = document.getElementById('ask-form');
+  const inputEl = document.getElementById('ask-input');
+
+  let retriever = null;
+
+  function makeEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function renderTurn(res) {
+    const card = makeEl('article', 'turn');
+    card.appendChild(makeEl('div', 'q', 'Q: ' + res.query));
+    card.appendChild(makeEl('div', 'summary', res.summary));
+
+    if (res.matchedConstraints.length > 0) {
+      const list = makeEl('div', 'constraints-list');
+      for (const c of res.matchedConstraints) {
+        const box = makeEl('div', 'constraint-card');
+        const head = makeEl('div', 'head');
+        head.appendChild(makeEl('span', 'badge gold', c.id));
+        head.appendChild(makeEl('strong', '', c.title));
+        head.appendChild(makeEl('span', 'badge', c.table));
+        box.appendChild(head);
+        box.appendChild(makeEl('div', '', c.rule));
+        box.appendChild(makeEl('div', 'hebrew-meta', `Lineage: ${c.lineage} · ${c.citation}`));
+        list.appendChild(box);
+      }
+      card.appendChild(list);
+    }
+
+    if (res.hebrewQuotes.length > 0) {
+      for (const hq of res.hebrewQuotes) {
+        const qbox = makeEl('div', 'hebrew-block');
+        qbox.appendChild(makeEl('div', '', hq.text));
+        qbox.appendChild(makeEl('div', 'hebrew-meta', `Corpus-verified Hebrew quote · ${hq.docTitle} (${hq.citation})`));
+        card.appendChild(qbox);
+      }
+    }
+
+    if (res.hits.length > 0) {
+      const det = makeEl('details', 'passages');
+      det.appendChild(makeEl('summary', '', `View ${res.hits.length} verified source passage${res.hits.length === 1 ? '' : 's'}`));
+      for (const h of res.hits) {
+        const p = makeEl('div', 'passage');
+        p.appendChild(makeEl('div', 'phead', `${h.docTitle} — ${h.heading} (${h.citation})`));
+        p.appendChild(makeEl('pre', '', h.text));
+        det.appendChild(p);
+      }
+      card.appendChild(det);
+    }
+
+    if (res.corpusIds.length > 0 || res.citations.length > 0) {
+      const citWrap = makeEl('div', 'citations');
+      for (const cid of res.corpusIds.slice(0, 12)) {
+        citWrap.appendChild(makeEl('span', 'badge corpus', cid));
+      }
+      for (const cit of res.citations.slice(0, 4)) {
+        citWrap.appendChild(makeEl('span', 'pill', cit));
+      }
+      card.appendChild(citWrap);
+    }
+
+    feedEl.prepend(card);
+  }
+
+  function ask(q) {
+    if (!retriever) return;
+    const res = answerQuestion(retriever, q);
+    renderTurn(res);
+  }
+
+  async function init() {
+    try {
+      const resp = await fetch('./data/chat_index.json');
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      retriever = createRetriever(data);
+
+      statusBar.textContent = '';
+      statusBar.appendChild(makeEl('span', 'pill gold', 'Tier 1 Active · Zero-Fabrication Static RAG'));
+      statusBar.appendChild(makeEl('span', 'pill', `${data.chunks.length} passages · ${data.constraints.length} constraints`));
+      statusBar.appendChild(makeEl('span', 'pill', `${data.corpus.citedIdsVerified} corpus IDs verified (${data.corpus.totalChunks.toLocaleString()} chunks)`));
+      statusBar.appendChild(makeEl('span', 'pill', detectWebGPU() ? 'WebGPU ready (Tier 2 optional)' : 'Tier 1 static mode'));
+
+      for (const q of retriever.meta.starterQuestions) {
+        const b = makeEl('button', 'starter-btn', q);
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          inputEl.value = q;
+          ask(q);
+        });
+        startersEl.appendChild(b);
+      }
+    } catch (err) {
+      statusBar.textContent = '';
+      statusBar.appendChild(makeEl('span', 'pill', 'Failed to load chat_index.json: ' + err.message));
+    }
+  }
+
+  formEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = inputEl.value.trim();
+    if (!q) return;
+    ask(q);
+    inputEl.select();
+  });
+
+  init();
+</script>
+</body>
+</html>

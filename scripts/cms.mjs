@@ -154,9 +154,12 @@ export async function buildGhowSite(options = {}) {
   const outDir = path.resolve(options.outDir ?? path.join(repoRoot, 'dist'));
   const { buildSite } = await loadGlyphPress();
 
-  const [gameIndexHtml, pointsJs] = await Promise.all([
+  const [gameIndexHtml, pointsJs, chatHtml, chatJs, chatIndexJson] = await Promise.all([
     readFile(path.join(repoRoot, 'site/index.html'), 'utf8'),
     compilePointsJs(repoRoot),
+    readFile(path.join(repoRoot, 'site/chat.html'), 'utf8'),
+    readFile(path.join(repoRoot, 'site/chat.js'), 'utf8'),
+    readFile(path.join(repoRoot, 'site/data/chat_index.json'), 'utf8'),
   ]);
 
   return buildSite({
@@ -168,6 +171,9 @@ export async function buildGhowSite(options = {}) {
     extraFiles: [
       { relativePath: 'index.html', content: gameIndexHtml },
       { relativePath: 'points.js', content: pointsJs },
+      { relativePath: 'chat.html', content: chatHtml },
+      { relativePath: 'chat.js', content: chatJs },
+      { relativePath: 'data/chat_index.json', content: chatIndexJson },
     ],
   });
 }
@@ -217,9 +223,17 @@ async function main(argv) {
   if (cmd === 'build') {
     const outIdx = rest.indexOf('--out');
     const outDir = outIdx >= 0 && rest[outIdx + 1] ? rest[outIdx + 1] : path.join(REPO_ROOT, 'dist');
-    const report = await buildGhowSite({ repoRoot: REPO_ROOT, outDir });
+    const tsIdx = rest.indexOf('--generated-at');
+    const envEpoch = process.env.SOURCE_DATE_EPOCH;
+    const generatedAt =
+      tsIdx >= 0 && rest[tsIdx + 1]
+        ? rest[tsIdx + 1]
+        : envEpoch && /^\d+$/.test(envEpoch)
+          ? new Date(Number(envEpoch) * 1000).toISOString()
+          : undefined;
+    const report = await buildGhowSite({ repoRoot: REPO_ROOT, outDir, generatedAt });
     console.log(`Built ${report.fileCount} files -> ${report.outDir}`);
-    console.log(`  Game UI:      index.html + points.js (pure-core ledger)`);
+    console.log(`  Game UI:      index.html + points.js + chat.html (pure-core ledger + Tier 1 RAG)`);
     console.log(`  CMS Hub:      portal.html + admin/index.html`);
     console.log(
       `  Hilbert grid: ${report.pixelSpec.grid.side}x${report.pixelSpec.grid.side} (order ${report.pixelSpec.grid.hilbertOrder}, ${report.pixelSpec.grid.usedTiles} tiles)`,

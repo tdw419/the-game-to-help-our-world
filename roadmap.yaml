@@ -1,0 +1,164 @@
+title: "Judaism LLM Grounding - The Game to Help Our World"
+version: "0.1.0"
+description: "RAG-grounded halakhic validation of the game's design systems using the judaism_llm corpus pipeline (21k+ chunks). Each rung = probe-first lexical enumeration, verbatim quote verification, constraint-table deliverable, receipt doc. Design decisions land as numbered constraint tables with source columns, never prose essays. Binding constraints live in docs/Housing-Welfare Game Bridge - Binding Constraints.md; precedent receipt is docs/Tikkun Olam - Game Theology and Points Design.md."
+project_url: "https://tdw419.github.io/the-game-to-help-our-world/"
+
+phases:
+  - id: "phase-1"
+    title: "Halakhic grounding of punishments.md"
+    status: "complete"
+    goal: "Replace the vibes-only restorative-justice design with corpus-verified grounding (teshuvah, tokhachah, evidentiary law)"
+    description: "punishments.md is the one design doc with no tradition behind it. Run the proven Tikkun-Olam pipeline against its mechanics: self-report honesty bonuses, malicious-report deterrence, appeal tiers, steward review. Deliverable is a receipt doc (house style: findings first, verbatim blockquotes with chunk ids, verified absences flagged) plus a numbered constraint table checked into the punishments doc."
+    deliverables:
+      - name: "Punishment Theology receipt + constraint table"
+        description: "Receipt doc in game docs/ (sibling to Tikkun Olam doc) and a constraint table appended to punishments.md mapping each mechanic to verified sources"
+        status: "done"
+        acceptance_criteria:
+          - description: "Every quoted Hebrew span verified verbatim against the corpus by normalized substring match, then re-verified by the quote-gate against the finished doc"
+            validation: "gate run transcript under outputs/; 0 unverified spans"
+            met: true
+          - description: "Counter-traditions named as lineages, not consensus (asymmetry rule from Tikkun Olam doc)"
+            validation: "doc review"
+            met: true
+          - description: "Corpus absences stated explicitly by name with next-ingestion targets, never paraphrased from memory"
+            validation: "receipt 'cannot test' section present"
+            met: true
+        tasks:
+          - id: "p1.t1"
+            title: "Lexical enumeration probes: teshuvah levels, tokhachah limits, eidut/false-witness law, majority-rule and appeal structures"
+            status: "done"
+            dependencies: []
+            acceptance_criteria: ["probe transcript with excerpt windows saved under outputs/; false-positive excerpts read and counted separately"]
+            files: []
+          - id: "p1.t2"
+            title: "Map each punishments.md mechanic to candidate sources; probe-first verify every planned quote against its chunk id"
+            status: "done"
+            dependencies: ["p1.t1"]
+            acceptance_criteria: ["verification pass over the FULL planned quote list before any doc prose is written"]
+            files: []
+          - id: "p1.t3"
+            title: "Write receipt doc + constraint table; rerun quote-gate on the finished doc"
+            status: "done"
+            dependencies: ["p1.t2"]
+            acceptance_criteria: ["gate on assembled doc passes; cross-linked from Tikkun Olam doc reading guide"]
+            files: ["punishments.md"]
+    dependencies: []
+    risks: ["Famous formulations may be absent from ingested slices (Sukkah-52a precedent) - quote surrounding verified gemara instead and flag the gap", "Lashon hara / mesirah material touches on reporting norms; keep readings within the game's restorative frame, do not import halakhic informant law wholesale"]
+    notes: "Uses .venv_cuda for any model-layer work; clear PYTHONPATH/PYTHONHOME before invoking. Free VRAM before model load. Ship corpus-layer answer alone after two failed model attempts."
+
+  - id: "phase-2"
+    title: "Mission catalog expansion from mitzvot bein adam lachaveiro"
+    status: "complete"
+    goal: "Enumerate a richer mission set from interpersonal-obligation sources, each with halakhically-informed point values"
+    description: "missions.md is hand-built. Co-occurrence probes (the seed-covenant method: load chunks once, require two prefix-aware regexes per doc) over obligations like hashavat avedah, hachnasat orchim, bikur cholim, pidyon shevuyim, shmirat nefashot surface candidate missions with the tradition's own verification styles (witnesses, attestations, documents). Points follow the missions.md idiom: small numbers (3-30), verification method named per mission."
+    deliverables:
+      - name: "Candidate mission constraint table"
+        description: "Numbered table: mission, source lineage, point value, verification method, cap status (Usha one-fifth for money-kindness, uncapped for bodily kindness per Tikkun Olam doc)"
+        status: "done"
+        acceptance_criteria:
+          - description: "Each row cites verified corpus segments with chunk ids; money-kindness rows carry the Usha cap, body-kindness rows marked uncapped"
+            validation: "quote-gate on doc (outputs/mission_grounding_docgate.json: 42/42 spans OK, 45/45 chunk IDs verified); cap column consistent with Tikkun Olam doc sections 2.1-2.2"
+            met: true
+          - description: "No cash-out vocabulary anywhere in the mission set (TWO-LEDGER LAW)"
+            validation: "grep for usd/cash/convert/transfer over receipt doc + missions.md returned 0 hits"
+            met: true
+        tasks:
+          - id: "p2.t1"
+            title: "Build term-set co-occurrence probes over the obligation families; read excerpt windows around every hit"
+            status: "done"
+            dependencies: []
+            acceptance_criteria: ["co-occurrence counts + excerpt windows in transcript (outputs/mission_grounding_p2t1.json + p2t1_clean.json)"]
+            files: []
+          - id: "p2.t2"
+            title: "Emit constraint table draft; verify quotes; merge accepted rows into missions.md-adjacent doc"
+            status: "done"
+            dependencies: ["p2.t1"]
+            acceptance_criteria: ["every row's quote verified; points in 3-30 idiom with named verification (M1-M14 in docs/Mission Catalog - Halakhic Grounding and Constraint Table.md + missions.md)"]
+            files: ["missions.md"]
+    dependencies:
+      - source: "phase-2"
+        target: "phase-1"
+        type: "soft"
+        reason: "Shares the probe/verify tooling warmed up in phase-1; not blocking"
+    risks: ["Dense retrieval drifts on short Hebrew terms - lexical enumeration only", "Some obligations map poorly to verifyable real-world missions (e.g. shmirat nefashot); drop rows rather than stretch verification methods"]
+
+  - id: "phase-3"
+    title: "Appeals tribunal prototype (gated debate court)"
+    status: "future"
+    goal: "Working dispute-resolution machinery: a resident disputes a steward ruling, both sides cite the game's rules with path:line receipts, gate rejects fabricated citations, judge rules"
+    description: "Adapt the judaism_llm gated-debate tribunal (glyph_debate/ + harness_bridge gates) to the game repo. Corpus = the game's own rules (punishments.md, missions.md, binding constraints, core TS sources); BM25 over ~1200-char chunks. Debaters + judge via ollama /api/chat, keep_alive 10m during run and explicit unload at exit. Every citation gated (MISSING_PATH / LINE_OUT_OF_RANGE / WRONG_CONTENT / OK); judge endorsement independently verified against the repo before crediting findings."
+    deliverables:
+      - name: "Tribunal prototype run receipt"
+        description: "One end-to-end adjudication of a real (or staged) punishments.md dispute, with per-attempt verdicts, raw outputs, JSONL audit trace"
+        status: "todo"
+        acceptance_criteria:
+          - description: "End-to-end gate verified text -> extract -> verdict on the REAL extractor path, never a hand-built citation dict"
+            validation: "audit trace shows per-citation verdicts from the production path"
+            met: false
+          - description: "Judge-accepted findings independently verified against the repo; unverified endorsements reported as claims, not findings"
+            validation: "receipt lists per-finding verification status"
+            met: false
+          - description: "Runs on local ollama at zero API cost; model unloaded at exit"
+            validation: "ollama ps empty after run"
+            met: false
+        tasks:
+          - id: "p3.t1"
+            title: "Build game-rules corpus (chunk + BM25) from punishments.md, missions.md, binding constraints, src/core"
+            status: "todo"
+            dependencies: []
+            acceptance_criteria: ["BM25 lands the right rule sections for dispute-style queries"]
+            files: []
+          - id: "p3.t2"
+            title: "Wire orchestrator + citation gate onto the game corpus; staged dispute run"
+            status: "todo"
+            dependencies: ["p3.t1"]
+            acceptance_criteria: ["full run completes with audit trace; strip <think> blocks from qwen3 output before gating"]
+            files: []
+    dependencies:
+      - source: "phase-3"
+        target: "phase-1"
+        type: "soft"
+        reason: "Tribunal adjudicates punishment rules, so grounding them first makes the corpus meaningful"
+    risks: ["Fine-tuned weights go stale - domain facts belong in the corpus layer, not the model", "Judge over-credits without verified citations (measured 6/6 false accepts) - independent verification step is mandatory"]
+    notes: "This is the one rung that transfers judaism_llm machinery as CODE, not content. Core stays React/DOM/network-free per standing architecture decision."
+
+  - id: "phase-4"
+    title: "Onsite Static RAG Chatbot for GitHub Pages (Tier 1 + Tier 2 WebGPU)"
+    status: "in_progress"
+    goal: "Zero-server, zero-fabrication rulebook & halakhic theology chatbot embedded directly in the GitHub Pages game site"
+    description: "Tier 1 ships a prebuilt static index (site/data/chat_index.json, built by judaism_llm/build_chat_index.py over all 7 verified game + grounding docs) paired with a pure-ES-module BM25 + deterministic constraint-table retriever (site/chat.js) and dark-emerald UI (site/chat.html), wired into GlyphPress cms:build and verified in CI by src/chat.test.ts. Tier 2 adds optional in-browser WebLLM prose synthesis over Tier-1 retrieved passages on WebGPU devices with silent fallback to Tier 1."
+    deliverables:
+      - name: "Tier 1 Static RAG Chatbot + CI Verify Gate"
+        description: "build_chat_index.py -> site/data/chat_index.json + site/chat.html + site/chat.js wired into scripts/cms.mjs and verified by src/chat.test.ts"
+        status: "done"
+        acceptance_criteria:
+          - description: "Index answers 14+ canonical constraint-table questions (C1-C9, M1-M14, B1.1) plus Hebrew queries & chunk-ID lookups with resolvable citations and 0 missing ChromaDB IDs"
+            validation: "npm test (src/chat.test.ts: 18/18 PASS) + outputs/chat_index_build.json (69/69 corpus IDs verified)"
+            met: true
+          - description: "Wired into GlyphPress cms:build -> dist/ (chat.html, chat.js, data/chat_index.json) with SHA-256 manifest checksums and Two-Ledger Law validation clean"
+            validation: "node scripts/cms.mjs validate && npm run typecheck && npm test && npm run cms:build"
+            met: true
+        tasks:
+          - id: "p4.t1"
+            title: "Build static chat_index.json across all 7 verified docs + site/chat.html + chat.js wired into cms:build + verify gate"
+            status: "done"
+            dependencies: []
+            acceptance_criteria: ["18/18 chat verify-gate tests pass; dist/ ships chat.html + chat.js + data/chat_index.json"]
+            files: ["site/chat.html", "site/chat.js", "site/chat.d.ts", "site/data/chat_index.json", "site/index.html", "scripts/cms.mjs", "src/chat.test.ts"]
+          - id: "p4.t2"
+            title: "Tier 2 progressive enhancement: optional in-browser WebLLM prose synthesis over Tier-1 retrieved passages with silent fallback"
+            status: "todo"
+            dependencies: ["p4.t1"]
+            acceptance_criteria: ["WebGPU opt-in toggle synthesizes prose strictly from Tier-1 passages with preserved citations; non-WebGPU browsers silently stay on Tier 1"]
+            files: ["site/chat.html", "site/chat.js"]
+    dependencies:
+      - source: "phase-4"
+        target: "phase-2"
+        type: "soft"
+        reason: "Completing phase-2 first lets Tier 1 index all 3 corpus-verified grounding receipts on day one"
+    risks: ["WebLLM q4 weights (~1 GB) are too heavy for mobile/low-VRAM devices — keep strictly opt-in behind detectWebGPU() with Tier 1 default"]
+    notes: "Boring static wins at runtime; GeOS stays out of request handling and belongs only as an optional build-time index-rebuild trigger."
+
+global_risks: ["Memory is 98% full on the Hermes side - record rung outcomes in skill notes, not raw memory", "chroma_db is ~530MB - back up to scratch before any mutation"]
+conventions: ["All quotes verified verbatim by normalized substring match (nikud-stripped, finals-mapped) before reaching any doc", "Constraint tables with source columns, not prose essays", "Receipts follow house style: findings summary first, sections per source, verified absences flagged, receipt last", "TWO-LEDGER LAW: no fiat cash-out vocabulary anywhere in game-facing deliverables"]
+meta: {}
