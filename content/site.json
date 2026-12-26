@@ -1,0 +1,26 @@
+{
+  "title": "The Game to Help Our World",
+  "tagline": "Real-world positive actions compiled for GitHub Pages & Geometry OS",
+  "description": "A progressive gamified civic platform incentivizing real-world positive actions under the Two-Ledger Law.",
+  "repo": {
+    "owner": "tdw419",
+    "name": "the-game-to-help-our-world",
+    "branch": "main",
+    "contentDir": "content"
+  },
+  "theme": {
+    "accent": "#34d399",
+    "mode": "dark"
+  },
+  "policies": {
+    "requireValidCategoryRefs": true,
+    "bannedVocabulary": [
+      {
+        "id": "two_ledger_law",
+        "description": "Game points are status only — no fiat, cash, payout, or transfer vocabulary allowed",
+        "pattern": "\\b(usd|cash|convert|transfer|fiat|redeem|payout|withdraw)\\w*\\b",
+        "flags": "i"
+      }
+    ]
+  }
+}

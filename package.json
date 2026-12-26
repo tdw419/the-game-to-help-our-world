@@ -4,7 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "cms:validate": "node scripts/cms.mjs validate",
+    "cms:sync": "node scripts/cms.mjs sync",
+    "cms:build": "node scripts/cms.mjs build",
+    "cms:preview": "node scripts/cms.mjs preview"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

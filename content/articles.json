@@ -1,0 +1,24 @@
+[
+  {
+    "id": "two-ledger-law",
+    "slug": "two-ledger-law",
+    "title": "The Two-Ledger Law",
+    "category": "innovation",
+    "summary": "Why game points remain strictly non-financial civic status, enforced at compile time.",
+    "body": "## Core Principle\n\nGame points measure real-world positive stewardship and consecutive-day streaks.\n\n- **Canonical caps:** Every mission awards an integer between `3` and `30` points.\n- **Status only:** Points never represent currency, market value, or portable balances.\n- **Compile-time enforcement:** GlyphPress validates every PR against policy rules before GitHub Pages or Geometry OS tiles are published.",
+    "status": "published",
+    "tags": ["governance", "rules"],
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "how-missions-work",
+    "slug": "how-missions-work",
+    "title": "How Missions & Streaks Work",
+    "category": "accessibility",
+    "summary": "Small 3–30 point caps, open verification styles, and consecutive-day streaks stored privately on your device.",
+    "body": "## Tap-to-Log Stewardship\n\nEvery mission in the catalog carries a small canonical point cap (`3` to `30`) and a transparent verification method ranging from `honor system` to `certificate`.\n\n- **Pure-core ledger:** Points are append-only and never decrease.\n- **Daily streaks:** Logging the same mission on consecutive calendar days grows your streak; logging twice on the same day adds points while keeping the streak steady.\n- **Privacy first:** On the static site, your ledger lives locally on your device.",
+    "status": "published",
+    "tags": ["guide", "missions"],
+    "updatedAt": "2026-12-26"
+  }
+]

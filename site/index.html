@@ -7,7 +7,15 @@
 <style>
   :root { color-scheme: dark; }
   body { font-family: system-ui, sans-serif; margin: 0; background: #10241c; color: #f2f7f4; }
-  main { max-width: 30rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; gap: 1rem; }
+  main { max-width: 30rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
+  nav.cms-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.82rem; }
+  nav.cms-nav a { color: #b9d6c7; text-decoration: none; padding: 0.3rem 0.6rem;
+                  border-radius: 0.5rem; background: #173327; border: 1px solid #28513e; }
+  nav.cms-nav a:hover { border-color: #ffd479; color: #f2f7f4; }
+  nav.cms-nav a.active { background: #2c5a44; color: #f2f7f4; border-color: #4f9473; font-weight: 600; }
+  nav.cms-nav a.admin { color: #ffd479; }
+  .cms-footer { font-size: 0.78rem; color: #9fc4b2; text-align: center; margin-top: 1.5rem; }
+  .cms-footer a { color: #b9d6c7; }
   h1 { font-size: 1.5rem; line-height: 1.3; margin: 0; }
   .total { font-size: 3rem; font-weight: 700; text-align: center; padding: 1.25rem;
            background: #1c3a2d; border-radius: 1rem; }
@@ -31,10 +39,23 @@
 </head>
 <body>
 <main>
+  <nav class="cms-nav" aria-label="Site navigation">
+    <a class="active" href="./index.html">Play</a>
+    <a href="./portal.html">Hub</a>
+    <a href="./collections/missions.html">Missions</a>
+    <a href="./articles/two-ledger-law.html">Rules</a>
+    <a class="admin" href="./admin/index.html">Admin</a>
+    <a href="./geos/pixel_page_spec.json">GeOS</a>
+  </nav>
   <h1>Game to Help Our World</h1>
   <div class="total" id="total">0<small>points earned</small></div>
-  <div class="note">Demo build &mdash; your ledger is stored on this device only.</div>
+  <div class="note">Two-Ledger Law active &mdash; your ledger is stored on this device only.</div>
   <div id="missions"></div>
+  <div class="cms-footer">
+    Catalog &amp; articles managed by <a href="./portal.html">GlyphPress</a> &middot;
+    <a href="./api/v1/manifest.json">API</a> &middot;
+    <a href="./geos/site.glyph">site.glyph</a>
+  </div>
 </main>
 <div id="toast"></div>
 <script type="module">

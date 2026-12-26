@@ -1,0 +1,14 @@
+[
+  { "id": "report-injured-wildlife", "title": "Report injured wildlife to authorities", "points": 3, "verification": "honor system", "category": "animal-wildlife" },
+  { "id": "add-alt-text-social-images", "title": "Add alt-text to your social media images", "points": 3, "verification": "screenshot", "category": "accessibility" },
+  { "id": "share-mental-health-resources", "title": "Share mental health resources appropriately", "points": 5, "verification": "link", "category": "mental-health" },
+  { "id": "check-in-on-someone-struggling", "title": "Check in on someone struggling", "points": 8, "verification": "honor system", "category": "mental-health" },
+  { "id": "clean-up-nature-debris", "title": "Clean up harmful debris from nature areas", "points": 8, "verification": "photo", "category": "animal-wildlife" },
+  { "id": "learn-sign-language-phrases", "title": "Learn basic sign language phrases", "points": 8, "verification": "video demonstration", "category": "accessibility" },
+  { "id": "document-failure-lessons", "title": "Document and share failure lessons", "points": 10, "verification": "reflection", "category": "innovation" },
+  { "id": "advocate-wheelchair-accessibility", "title": "Advocate for wheelchair accessibility", "points": 10, "verification": "documentation", "category": "accessibility" },
+  { "id": "volunteer-animal-shelter", "title": "Volunteer at animal shelters", "points": 15, "verification": "org confirmation", "category": "animal-wildlife" },
+  { "id": "create-wildlife-garden", "title": "Create wildlife-friendly garden spaces", "points": 15, "verification": "photo", "category": "animal-wildlife" },
+  { "id": "learn-first-aid", "title": "Learn CPR or first aid", "points": 30, "verification": "certificate", "category": "emergency" },
+  { "id": "create-tools-helping-others", "title": "Create tools that help others help others", "points": 30, "verification": "usage proof", "category": "innovation" }
+]

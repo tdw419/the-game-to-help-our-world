@@ -6,8 +6,9 @@
 // surface, and tests enforce the closed export allowlist.
 //
 // Points idiom (missions.md): small numbers, 3–30, per-mission canonical caps.
-// Mission catalog, drawn from missions.md — single source of truth; the
-// KNOWN_MISSIONS cap table below is derived from this table.
+// Mission catalog, drawn from missions.md & content/collections/missions.json —
+// single source of truth; KNOWN_MISSIONS below is derived from this table.
+// <glyphpress:missions:start>
 const MISSION_CATALOG = [
     { id: 'report-injured-wildlife', title: 'Report injured wildlife to authorities', points: 3, verification: 'honor system', category: 'Animal & Wildlife Care' },
     { id: 'add-alt-text-social-images', title: 'Add alt-text to your social media images', points: 3, verification: 'screenshot', category: 'Accessibility & Inclusion' },
@@ -22,6 +23,7 @@ const MISSION_CATALOG = [
     { id: 'learn-first-aid', title: 'Learn CPR or first aid', points: 30, verification: 'certificate', category: 'Emergency Preparedness & Response' },
     { id: 'create-tools-helping-others', title: 'Create tools that help others help others', points: 30, verification: 'usage proof', category: 'Innovation & Problem-Solving' },
 ];
+// <glyphpress:missions:end>
 // Known mission set, derived from the catalog above (missions.md point values,
 // 3–30 idiom) — the catalog is the single source of truth.
 const KNOWN_MISSIONS = Object.fromEntries(MISSION_CATALOG.map((m) => [m.id, m.points]));

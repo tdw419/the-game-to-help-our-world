@@ -3,8 +3,10 @@
 //
 // TWO-LEDGER LAW: this surface only reads and appends game points. Nothing
 // here moves points anywhere or turns them into anything else.
+import { readFile, stat } from 'node:fs/promises';
 import * as http from 'node:http';
-import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   addPoints,
   createLedger,
@@ -12,6 +14,42 @@ import {
   getMissions,
   getTotal,
 } from './core/points.ts';
+
+const DIST_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
+const STATIC_MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.glyph': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+};
+
+async function tryServeBuiltCmsAsset(
+  reqUrl: string,
+  method: string,
+  res: http.ServerResponse,
+): Promise<boolean> {
+  if (method !== 'GET' && method !== 'HEAD') return false;
+  const pathname = decodeURIComponent(reqUrl.split('?')[0] ?? '/');
+  let rel = pathname.replace(/^\/+/, '');
+  if (!rel || rel.endsWith('/')) rel += 'index.html';
+  const targetPath = path.resolve(DIST_ROOT, rel);
+  if (!targetPath.startsWith(DIST_ROOT + path.sep)) return false;
+
+  try {
+    const info = await stat(targetPath);
+    const filePath = info.isDirectory() ? path.join(targetPath, 'index.html') : targetPath;
+    const data = await readFile(filePath);
+    const ext = path.extname(filePath);
+    res.writeHead(200, { 'content-type': STATIC_MIME[ext] ?? 'application/octet-stream' });
+    res.end(method === 'HEAD' ? undefined : data);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 // Starter ledger seeded with fixed-day entries so the phone page shows a
 // non-zero total from day one. All writes still go through the rung1 core.
@@ -49,7 +87,13 @@ const PAGE = `<!doctype html>
 <style>
   :root { color-scheme: dark; }
   body { font-family: system-ui, sans-serif; margin: 0; background: #10241c; color: #f2f7f4; }
-  main { max-width: 30rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; gap: 1rem; }
+  main { max-width: 30rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; display: grid; gap: 1rem; }
+  nav.cms-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.82rem; }
+  nav.cms-nav a { color: #b9d6c7; text-decoration: none; padding: 0.3rem 0.6rem;
+                  border-radius: 0.5rem; background: #173327; border: 1px solid #28513e; }
+  nav.cms-nav a:hover { border-color: #ffd479; color: #f2f7f4; }
+  nav.cms-nav a.active { background: #2c5a44; color: #f2f7f4; border-color: #4f9473; font-weight: 600; }
+  nav.cms-nav a.admin { color: #ffd479; }
   h1 { font-size: 1.5rem; line-height: 1.3; margin: 0; }
   .total { font-size: 3rem; font-weight: 700; text-align: center; padding: 1.25rem;
            background: #1c3a2d; border-radius: 1rem; }
@@ -72,6 +116,14 @@ const PAGE = `<!doctype html>
 </head>
 <body>
 <main>
+  <nav class="cms-nav" aria-label="Site navigation">
+    <a class="active" href="/">Play</a>
+    <a href="/portal.html">Hub</a>
+    <a href="/collections/missions.html">Missions</a>
+    <a href="/articles/two-ledger-law.html">Rules</a>
+    <a class="admin" href="/admin/index.html">Admin</a>
+    <a href="/geos/pixel_page_spec.json">GeOS</a>
+  </nav>
   <h1>Game to Help Our World</h1>
   <div class="total" id="total">&hellip;<small>points earned</small></div>
   <div id="missions"></div>
@@ -228,6 +280,9 @@ export function startServer(port: number): http.Server {
         return;
       }
       sendJson(res, 200, stateJson());
+      return;
+    }
+    if (await tryServeBuiltCmsAsset(url, method, res)) {
       return;
     }
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });

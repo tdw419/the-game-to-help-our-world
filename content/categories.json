@@ -1,0 +1,42 @@
+[
+  {
+    "id": "animal-wildlife",
+    "title": "Animal & Wildlife Care",
+    "description": "Protecting wildlife, shelters, and shared natural habitats.",
+    "stratum": "green",
+    "icon": "🐾",
+    "order": 1
+  },
+  {
+    "id": "mental-health",
+    "title": "Mental Health & Emotional Support",
+    "description": "Compassionate check-ins, active listening, and stigma reduction.",
+    "stratum": "purple",
+    "icon": "🧠",
+    "order": 2
+  },
+  {
+    "id": "accessibility",
+    "title": "Accessibility & Inclusion",
+    "description": "Making physical and digital spaces welcoming for everyone.",
+    "stratum": "cyan",
+    "icon": "♿",
+    "order": 3
+  },
+  {
+    "id": "emergency",
+    "title": "Emergency Preparedness & Response",
+    "description": "Community readiness, first aid, and crisis mutual aid.",
+    "stratum": "amber",
+    "icon": "🚨",
+    "order": 4
+  },
+  {
+    "id": "innovation",
+    "title": "Innovation & Problem-Solving",
+    "description": "Open tools, process improvements, and shared lessons.",
+    "stratum": "cyan",
+    "icon": "🔧",
+    "order": 5
+  }
+]

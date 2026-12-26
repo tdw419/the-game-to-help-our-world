@@ -1,0 +1,23 @@
+[
+  {
+    "id": "hero-ghow",
+    "title": "GHOW Hero",
+    "type": "hero",
+    "position": "top",
+    "enabled": true,
+    "config": {
+      "heading": "The Game to Help Our World",
+      "subheading": "Log real-world positive actions, build daily streaks, and govern the mission catalog openly through Git — compiled for both GitHub Pages and Geometry OS."
+    }
+  },
+  {
+    "id": "spatial-hud-ledger",
+    "title": "Spatial Status HUD",
+    "type": "stats",
+    "position": "spatial-hud",
+    "enabled": true,
+    "config": {
+      "note": "Two-Ledger Law active: points are status only (3–30 canonical caps)."
+    }
+  }
+]

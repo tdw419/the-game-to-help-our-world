@@ -1,0 +1,53 @@
+{
+  "name": "missions",
+  "title": "Missions Catalog",
+  "description": "Canonical positive real-world actions (3–30 point caps, open verification).",
+  "idField": "id",
+  "fields": {
+    "id": {
+      "type": "string",
+      "label": "Mission ID",
+      "required": true,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "label": "Mission Title",
+      "required": true,
+      "role": "title",
+      "minLength": 4
+    },
+    "points": {
+      "type": "integer",
+      "label": "Points (3–30)",
+      "required": true,
+      "role": "weight",
+      "min": 3,
+      "max": 30
+    },
+    "verification": {
+      "type": "enum",
+      "label": "Verification Method",
+      "required": true,
+      "role": "badge",
+      "values": [
+        "honor system",
+        "photo",
+        "screenshot",
+        "link",
+        "reflection",
+        "documentation",
+        "video demonstration",
+        "org confirmation",
+        "certificate",
+        "usage proof"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "label": "Category",
+      "required": true,
+      "role": "category"
+    }
+  }
+}
