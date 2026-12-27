@@ -38,6 +38,12 @@
         "package-lock.json"
       ]
     },
+    "rung004": {
+      "status": "OPEN",
+      "title": "Honest Binary Opening Screen (deterministic JSON FSM) + 'One thing from my phone' picker on site/index.html",
+      "ticket": ".factory/tickets/rung4_opening_fsm_and_phone_picker.md",
+      "difficulty": "mechanical"
+    },
     "rung003": {
       "status": "LANDED",
       "title": "v0.3.1 Adopt glyphbot (createBrowserHarness + index.routes) in site/chat.js & site/chat.html",
