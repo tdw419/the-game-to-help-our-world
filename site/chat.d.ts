@@ -79,3 +79,33 @@ export function createRetriever(indexData: ChatIndexData): unknown;
 export function formatCitation(item: { displayPath: string; lineStart: number; lineEnd: number }): string;
 export function answerQuestion(retriever: unknown, rawQuery: string, options?: { topK?: number }): ChatAnswer;
 export function detectWebGPU(): boolean;
+
+// v0.3.1 adoption additions (vendored glyphbot v0.2.0 runtime).
+export function guardIndex(index: ChatIndexData, opts?: { bannedTerms?: string[] }): ChatIndexData;
+
+export interface BrowserHarnessOptions {
+  indexData?: ChatIndexData;
+  indexUrl?: string;
+  topK?: number;
+  maxAttempts?: number;
+  fetchImpl?: typeof fetch;
+  log?: unknown;
+  bannedTerms?: string[];
+  executor?: unknown;
+  webllm?: unknown;
+}
+
+export interface BrowserHarness {
+  retriever: unknown;
+  webgpuAvailable: boolean;
+  hasTier2: boolean;
+  getTier2Status(): string;
+  askTier1(query: string, askOpts?: { topK?: number }): ChatAnswer;
+  ask(query: string, askOpts?: { preferTier2?: boolean; topK?: number; maxAttempts?: number }): Promise<unknown>;
+  warmupTier2(): Promise<boolean>;
+  getLog(): unknown;
+  dispose(): Promise<void>;
+}
+
+export function createBrowserHarness(opts: BrowserHarnessOptions): Promise<BrowserHarness>;
+export const RECOMMENDED_WEBLLM_MODELS: Record<string, string>;
