@@ -39,15 +39,15 @@
       ]
     },
     "rung003": {
-      "status": "IN_PROGRESS",
+      "status": "LANDED",
       "title": "v0.3.1 Adopt glyphbot (createBrowserHarness + index.routes) in site/chat.js & site/chat.html",
       "ticket": ".factory/tickets/rung3_adopt_glyphbot.md",
       "receipt": ".factory/receipts/rung3_adopt_glyphbot.md",
       "claimed_by": "glm-builder",
       "opened": "2026-12-27T00:10:29.800862+00:00",
       "claimed_at": "2026-12-27T00:13:40.981722+00:00",
-      "landed_at": null,
-      "commit": null,
+      "landed_at": "2026-12-27T00:18:31.236023+00:00",
+      "commit": "77f918d",
       "files": [
         "site/chat.js",
         "site/chat.html",
