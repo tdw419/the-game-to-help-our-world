@@ -1,0 +1,140 @@
+{
+  "version": "ghow-phone-picker-v1",
+  "rule": {
+    "verifications": [
+      "documentation",
+      "honor system",
+      "link",
+      "reflection",
+      "screenshot",
+      "video demonstration"
+    ],
+    "effortLabels": {
+      "points 3-8": "5 minutes, from your phone",
+      "points 10-15": "10–15 minutes"
+    },
+    "excluded": "points >= 20, or verification outside the device-doable set"
+  },
+  "missions": [
+    {
+      "id": "report-injured-wildlife",
+      "title": "Report injured wildlife to authorities",
+      "points": 3,
+      "verification": "honor system",
+      "category": "Animal & Wildlife Care",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "check-in-on-someone-struggling",
+      "title": "Check in on someone struggling",
+      "points": 8,
+      "verification": "honor system",
+      "category": "Mental Health & Emotional Support",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "share-mental-health-resources",
+      "title": "Share mental health resources appropriately",
+      "points": 5,
+      "verification": "link",
+      "category": "Mental Health & Emotional Support",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "reduce-stigma-through-respectful-conversation",
+      "title": "Reduce stigma through respectful conversation",
+      "points": 8,
+      "verification": "reflection",
+      "category": "Mental Health & Emotional Support",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "add-alt-text-social-images",
+      "title": "Add alt-text to your social media images",
+      "points": 3,
+      "verification": "screenshot",
+      "category": "Accessibility & Inclusion",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "advocate-wheelchair-accessibility",
+      "title": "Advocate for wheelchair accessibility",
+      "points": 10,
+      "verification": "documentation",
+      "category": "Accessibility & Inclusion",
+      "effortLabel": "10–15 minutes"
+    },
+    {
+      "id": "learn-sign-language-phrases",
+      "title": "Learn basic sign language phrases",
+      "points": 8,
+      "verification": "video demonstration",
+      "category": "Accessibility & Inclusion",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "ensure-events-have-accessibility-options",
+      "title": "Ensure events have accessibility options",
+      "points": 15,
+      "verification": "documentation",
+      "category": "Accessibility & Inclusion",
+      "effortLabel": "10–15 minutes"
+    },
+    {
+      "id": "include-diverse-voices-in-discussions",
+      "title": "Include diverse voices in discussions",
+      "points": 5,
+      "verification": "reflection",
+      "category": "Accessibility & Inclusion",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "share-emergency-preparedness-knowledge",
+      "title": "Share emergency preparedness knowledge",
+      "points": 8,
+      "verification": "link",
+      "category": "Emergency Preparedness & Response",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "help-elderly-with-public-transportation",
+      "title": "Help elderly with public transportation",
+      "points": 10,
+      "verification": "honor system",
+      "category": "Transportation & Mobility Support",
+      "effortLabel": "10–15 minutes"
+    },
+    {
+      "id": "support-accessible-transportation-advocacy",
+      "title": "Support accessible transportation advocacy",
+      "points": 8,
+      "verification": "documentation",
+      "category": "Transportation & Mobility Support",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "document-failure-lessons",
+      "title": "Document and share failure lessons",
+      "points": 10,
+      "verification": "reflection",
+      "category": "Innovation & Problem-Solving",
+      "effortLabel": "10–15 minutes"
+    },
+    {
+      "id": "promote-preventive-health-screenings",
+      "title": "Promote preventive health screenings",
+      "points": 8,
+      "verification": "link",
+      "category": "Health & Wellness Support",
+      "effortLabel": "5 minutes, from your phone"
+    },
+    {
+      "id": "create-simple-how-to-guides-for-common-tech-tasks",
+      "title": "Create simple how-to guides for common tech tasks",
+      "points": 10,
+      "verification": "documentation",
+      "category": "Digital Equity & Literacy",
+      "effortLabel": "10–15 minutes"
+    }
+  ]
+}

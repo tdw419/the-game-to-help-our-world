@@ -8,6 +8,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { deviceDoableMissions, DEVICE_DOABLE_VERIFICATIONS } from '../site/phone-picker.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(__dirname, '..');
@@ -142,6 +143,30 @@ export async function syncCatalog(repoRoot = REPO_ROOT) {
 }
 
 /**
+ * Build-time "one thing from my phone" picker config, generated from the
+ * canonical catalog (content/collections/missions.json via loadProject) —
+ * never hardcoded, so mission-id drift is impossible. Rule (rung004):
+ * verification ∈ {honor system, screenshot, link, reflection, documentation,
+ * video demonstration}; points 3–8 → "5 minutes, from your phone",
+ * 10–15 → "10–15 minutes"; ≥20 excluded.
+ */
+export function renderPhonePickerConfig(missions) {
+  const picked = deviceDoableMissions(missions);
+  return {
+    version: 'ghow-phone-picker-v1',
+    rule: {
+      verifications: [...DEVICE_DOABLE_VERIFICATIONS].sort(),
+      effortLabels: {
+        'points 3-8': '5 minutes, from your phone',
+        'points 10-15': '10\u201315 minutes',
+      },
+      excluded: 'points >= 20, or verification outside the device-doable set',
+    },
+    missions: picked,
+  };
+}
+
+/**
  * Walk site/vendor/glyphbot/ and return the vendored zero-dependency glyphbot
  * ESM runtime as buildSite extraFiles (deterministic order: sorted by path).
  */
@@ -181,14 +206,24 @@ export async function buildGhowSite(options = {}) {
   const outDir = path.resolve(options.outDir ?? path.join(repoRoot, 'dist'));
   const { buildSite } = await loadGlyphPress();
 
-  const [gameIndexHtml, pointsJs, chatHtml, chatJs, chatIndexJson, vendorFiles] = await Promise.all([
-    readFile(path.join(repoRoot, 'site/index.html'), 'utf8'),
-    compilePointsJs(repoRoot),
-    readFile(path.join(repoRoot, 'site/chat.html'), 'utf8'),
-    readFile(path.join(repoRoot, 'site/chat.js'), 'utf8'),
-    readFile(path.join(repoRoot, 'site/data/chat_index.json'), 'utf8'),
-    collectGlyphbotVendorFiles(repoRoot),
-  ]);
+  const [gameIndexHtml, pointsJs, chatHtml, chatJs, chatIndexJson, vendorFiles, content] =
+    await Promise.all([
+      readFile(path.join(repoRoot, 'site/index.html'), 'utf8'),
+      compilePointsJs(repoRoot),
+      readFile(path.join(repoRoot, 'site/chat.html'), 'utf8'),
+      readFile(path.join(repoRoot, 'site/chat.js'), 'utf8'),
+      readFile(path.join(repoRoot, 'site/data/chat_index.json'), 'utf8'),
+      collectGlyphbotVendorFiles(repoRoot),
+      validateGhowContent(repoRoot),
+    ]);
+
+  // Build-time phone-picker config, generated from the canonical catalog so
+  // the shipped picker set can never drift from content/collections/missions.json.
+  const pickerConfig = renderPhonePickerConfig(resolveMissionsFromProject(content.project));
+  const pickerConfigJson = JSON.stringify(pickerConfig, null, 2) + '\n';
+  const openingFlowJson = await readFile(path.join(repoRoot, 'site/data/opening_flow.json'), 'utf8');
+  const openingJs = await readFile(path.join(repoRoot, 'site/opening.js'), 'utf8');
+  const phonePickerJs = await readFile(path.join(repoRoot, 'site/phone-picker.js'), 'utf8');
 
   return buildSite({
     projectRoot: repoRoot,
@@ -202,6 +237,10 @@ export async function buildGhowSite(options = {}) {
       { relativePath: 'chat.html', content: chatHtml },
       { relativePath: 'chat.js', content: chatJs },
       { relativePath: 'data/chat_index.json', content: chatIndexJson },
+      { relativePath: 'data/opening_flow.json', content: openingFlowJson },
+      { relativePath: 'data/phone_picker.json', content: pickerConfigJson },
+      { relativePath: 'opening.js', content: openingJs },
+      { relativePath: 'phone-picker.js', content: phonePickerJs },
       ...vendorFiles,
     ],
   });

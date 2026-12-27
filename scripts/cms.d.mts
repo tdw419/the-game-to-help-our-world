@@ -34,6 +34,14 @@ export interface BuildReport {
 }
 
 export const REPO_ROOT: string;
+export interface PhonePickerMission extends ResolvedMission {
+  effortLabel: string;
+}
+export function renderPhonePickerConfig(missions: ResolvedMission[]): {
+  version: string;
+  rule: Record<string, unknown>;
+  missions: PhonePickerMission[];
+};
 export function resolveMissionsFromProject(project: unknown): ResolvedMission[];
 export function renderCatalogBlock(missions: ResolvedMission[]): string;
 export function compilePointsJs(repoRoot?: string): Promise<string>;
