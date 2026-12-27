@@ -4,7 +4,7 @@
 // (site/index.html) while letting GlyphPress validate & compile content/, /admin,
 // frozen /api/v1/* JSON endpoints, and Geometry OS Hilbert spatial tiles.
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -142,6 +142,33 @@ export async function syncCatalog(repoRoot = REPO_ROOT) {
 }
 
 /**
+ * Walk site/vendor/glyphbot/ and return the vendored zero-dependency glyphbot
+ * ESM runtime as buildSite extraFiles (deterministic order: sorted by path).
+ */
+async function collectGlyphbotVendorFiles(repoRoot) {
+  const vendorRoot = path.join(repoRoot, 'site', 'vendor', 'glyphbot');
+  const out = [];
+  async function walk(relDir) {
+    const absDir = relDir ? path.join(vendorRoot, relDir) : vendorRoot;
+    const entries = await readdir(absDir, { withFileTypes: true });
+    entries.sort((a, b) => a.name.localeCompare(b.name));
+    for (const e of entries) {
+      const relPath = relDir ? `${relDir}/${e.name}` : e.name;
+      if (e.isDirectory()) {
+        await walk(relPath);
+      } else if (e.isFile()) {
+        out.push({
+          relativePath: `vendor/glyphbot/${relPath}`,
+          content: await readFile(path.join(absDir, e.name), 'utf8'),
+        });
+      }
+    }
+  }
+  await walk('');
+  return out;
+}
+
+/**
  * Build the combined dual-target site into outDir:
  * - index.html + points.js: Tap-to-log game UI backed by the pure-core ledger
  * - portal.html, articles/*, categories/*, collections/missions.html: GlyphPress CMS pages
@@ -154,12 +181,13 @@ export async function buildGhowSite(options = {}) {
   const outDir = path.resolve(options.outDir ?? path.join(repoRoot, 'dist'));
   const { buildSite } = await loadGlyphPress();
 
-  const [gameIndexHtml, pointsJs, chatHtml, chatJs, chatIndexJson] = await Promise.all([
+  const [gameIndexHtml, pointsJs, chatHtml, chatJs, chatIndexJson, vendorFiles] = await Promise.all([
     readFile(path.join(repoRoot, 'site/index.html'), 'utf8'),
     compilePointsJs(repoRoot),
     readFile(path.join(repoRoot, 'site/chat.html'), 'utf8'),
     readFile(path.join(repoRoot, 'site/chat.js'), 'utf8'),
     readFile(path.join(repoRoot, 'site/data/chat_index.json'), 'utf8'),
+    collectGlyphbotVendorFiles(repoRoot),
   ]);
 
   return buildSite({
@@ -174,6 +202,7 @@ export async function buildGhowSite(options = {}) {
       { relativePath: 'chat.html', content: chatHtml },
       { relativePath: 'chat.js', content: chatJs },
       { relativePath: 'data/chat_index.json', content: chatIndexJson },
+      ...vendorFiles,
     ],
   });
 }
@@ -233,7 +262,7 @@ async function main(argv) {
           : undefined;
     const report = await buildGhowSite({ repoRoot: REPO_ROOT, outDir, generatedAt });
     console.log(`Built ${report.fileCount} files -> ${report.outDir}`);
-    console.log(`  Game UI:      index.html + points.js + chat.html (pure-core ledger + Tier 1 RAG)`);
+    console.log(`  Game UI:      index.html + points.js + chat.html (pure-core ledger + Tier 1 RAG + vendored glyphbot)`);
     console.log(`  CMS Hub:      portal.html + admin/index.html`);
     console.log(
       `  Hilbert grid: ${report.pixelSpec.grid.side}x${report.pixelSpec.grid.side} (order ${report.pixelSpec.grid.hilbertOrder}, ${report.pixelSpec.grid.usedTiles} tiles)`,
