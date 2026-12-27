@@ -148,3 +148,89 @@ describe('Tier 1 Onsite Static RAG Chatbot (verify gate)', () => {
     }
   });
 });
+
+describe('rung003: glyphbot adoption — site/chat.js facade over vendored glyphbot (index.routes + guardIndex)', () => {
+  it('site/chat.js no longer hardcodes INTENT_ROUTES and honors custom routes supplied in indexData', async () => {
+    // 1. Structural: the duplicated hardcoded table is gone, facade imports the vendored engine.
+    const chatSrc = await readFile(path.join(REPO_ROOT, 'site/chat.js'), 'utf8');
+    expect(chatSrc).not.toMatch(/const INTENT_ROUTES/);
+    expect(chatSrc).toMatch(/vendor\/glyphbot/);
+
+    const mod = (await import('../site/chat.js')) as {
+      createRetriever: (raw: unknown) => unknown;
+      answerQuestion: (r: unknown, q: string) => { noMatch: boolean; matchedConstraints: Array<{ id: string }> };
+    };
+
+    // 2. Non-zero activity BEFORE asserting routing: the real index answers at all.
+    const raw = JSON.parse(await readFile(INDEX_PATH, 'utf8'));
+    const baseRes = mod.answerQuestion(mod.createRetriever(raw), 'what happens if I file a false report?');
+    expect(baseRes.noMatch).toBe(false);
+
+    // 3. DISTINCT-INPUT gate: two retrievers identical except route constraintIds
+    //    must route the SAME probe query to DIFFERENT constraints — proving
+    //    createRetriever consumes indexData.routes, not a hardcoded table.
+    const mkIndex = (ids: string[]) => ({
+      ...raw,
+      routes: [{ name: 'custom_probe', patterns: ['zz-probe-token-9'], constraintIds: ids, docIds: ['punishments'] }],
+    });
+    const aRes = mod.answerQuestion(mod.createRetriever(mkIndex(['C5'])), 'zz-probe-token-9');
+    const bRes = mod.answerQuestion(mod.createRetriever(mkIndex(['C7'])), 'zz-probe-token-9');
+    const aIds = aRes.matchedConstraints.map((c) => c.id);
+    const bIds = bRes.matchedConstraints.map((c) => c.id);
+    expect(aIds).toContain('C5');
+    expect(aIds).not.toContain('C7');
+    expect(bIds).toContain('C7');
+    expect(bIds).not.toContain('C5');
+  });
+
+  it('guardIndex is exported from site/chat.js and rejects malformed bundles fail-closed', async () => {
+    const mod = (await import('../site/chat.js')) as { guardIndex?: (raw: unknown) => unknown };
+    expect(typeof mod.guardIndex).toBe('function');
+
+    const raw = JSON.parse(await readFile(INDEX_PATH, 'utf8'));
+    // Non-zero activity first: the REAL production bundle passes the gate.
+    expect(mod.guardIndex!(raw)).toBe(raw);
+
+    // Duplicate constraint ID -> fail-closed with named failure.
+    const dup = { ...raw, constraints: [raw.constraints[0], { ...raw.constraints[0] }] };
+    expect(() => mod.guardIndex!(dup)).toThrow(/DUPLICATE_ID/);
+
+    // Route pointing at an unknown constraint -> fail-closed with named failure.
+    const badRoute = {
+      ...raw,
+      routes: [{ name: 'broken_route', patterns: ['x'], constraintIds: ['NOPE-404'], docIds: [] }],
+    };
+    expect(() => mod.guardIndex!(badRoute)).toThrow(/ROUTE_TARGET/);
+  });
+
+  it('buildGhowSite vendors the glyphbot ESM modules into dist/vendor/glyphbot/ and the manifest', async () => {
+    const outDir = await mkdtemp(path.join(tmpdir(), 'ghow-vendor-dist-'));
+    try {
+      const report = await buildGhowSite({
+        repoRoot: REPO_ROOT,
+        outDir,
+        generatedAt: '2026-12-26T00:00:00.000Z',
+      });
+
+      const vendored = [
+        'vendor/glyphbot/index.js',
+        'vendor/glyphbot/retriever.js',
+        'vendor/glyphbot/normalize.js',
+        'vendor/glyphbot/verifiers.js',
+        'vendor/glyphbot/harness.js',
+        'vendor/glyphbot/browser.js',
+        'vendor/glyphbot/types.js',
+        'vendor/glyphbot/executors/webllm.js',
+      ];
+      for (const f of vendored) {
+        expect(report.files).toContain(f);
+        expect(await readFile(path.join(outDir, f), 'utf8')).toContain('export');
+      }
+
+      const manifest = JSON.parse(await readFile(path.join(outDir, 'api/v1/manifest.json'), 'utf8'));
+      expect(manifest.files['vendor/glyphbot/index.js'].sha256).toMatch(/^[a-f0-9]{64}$/);
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  });
+});

@@ -37,10 +37,30 @@
         "package.json",
         "package-lock.json"
       ]
+    },
+    "rung003": {
+      "status": "IN_PROGRESS",
+      "title": "v0.3.1 Adopt glyphbot (createBrowserHarness + index.routes) in site/chat.js & site/chat.html",
+      "ticket": ".factory/tickets/rung3_adopt_glyphbot.md",
+      "receipt": ".factory/receipts/rung3_adopt_glyphbot.md",
+      "claimed_by": "glm-builder",
+      "opened": "2026-12-27T00:10:29.800862+00:00",
+      "claimed_at": "2026-12-27T00:13:40.981722+00:00",
+      "landed_at": null,
+      "commit": null,
+      "files": [
+        "site/chat.js",
+        "site/chat.html",
+        "site/chat.d.ts",
+        "site/vendor/glyphbot/*",
+        "scripts/cms.mjs",
+        "src/chat.test.ts"
+      ],
+      "difficulty": "mechanical"
     }
   },
   "infra_notes": [
-    "ASK (rule 6, rung2): installed @types/node@^26.6.12 as devDependency \u2014 measured wall: tsc 7.0.2 failed with TS2591 \"Cannot find name 'node:http'/'url'/'process'\" (src/server.ts imports node builtins); additive only, no existing pin changed, zero npm runtime deps in src/server.ts. Also added allowImportingTsExtensions + explicit .ts import for node v26 native TS (ERR_MODULE_NOT_FOUND measured on extensionless relative import)."
+    "ASK (rule 6, rung2): installed @types/node@^26.6.12 as devDependency — measured wall: tsc 7.0.2 failed with TS2591 \"Cannot find name 'node:http'/'url'/'process'\" (src/server.ts imports node builtins); additive only, no existing pin changed, zero npm runtime deps in src/server.ts. Also added allowImportingTsExtensions + explicit .ts import for node v26 native TS (ERR_MODULE_NOT_FOUND measured on extensionless relative import)."
   ],
   "rules": [
     "one ticket at a time; claim by setting claimed_by + updating queue_state.json in the same commit as the work",
@@ -48,8 +68,8 @@
     "receipt per ticket; the receipt states what PASS does NOT prove; every command fence outside the repository root begins with an explicit `cd <path>`",
     "dependency pins frozen unless a ticket explicitly upgrades them with a receipt",
     "PRE-EXISTING FAILURES: isolate and enumerate them in a dedicated, named baseline before evaluating new gates; exclude each by name so every gate measures only this rung's changes",
-    "WAKE DISCIPLINE: every tick ENDS with a commit, even a decisions-only one (append an infra_notes line if nothing else landed) \u2014 a tick that commits nothing leaves the digest unchanged, the next tick is silently suppressed, and the lane dies at its first idle tick",
-    "PACKAGE INSTALLS (operator pre-approval): on a measured missing-dependency wall, record an ASK entry (exact packages + measured reason) in the same commit and proceed \u2014 additive installs only, nothing touching repo/git state; non-additive or uncertain needs: record the ask and end the tick",
+    "WAKE DISCIPLINE: every tick ENDS with a commit, even a decisions-only one (append an infra_notes line if nothing else landed) — a tick that commits nothing leaves the digest unchanged, the next tick is silently suppressed, and the lane dies at its first idle tick",
+    "PACKAGE INSTALLS (operator pre-approval): on a measured missing-dependency wall, record an ASK entry (exact packages + measured reason) in the same commit and proceed — additive installs only, nothing touching repo/git state; non-additive or uncertain needs: record the ask and end the tick",
     "COMMIT PER SUB-STEP: commit each finished sub-step as it completes (work + queue/log updates together) so any cap or stall loses at most the current sub-step; keep the tree clean between logical units",
     "GATE TIMEOUTS: every gate command runs under an explicit timeout below the scheduler's kill threshold; a suite that genuinely needs longer runs backgrounded with a polled log file",
     "COMMIT SCOPE: enumerate exact paths per commit; stage strictly by explicit filename; out-of-scope dirty files only in a separate commit naming provenance"
