@@ -1,0 +1,41 @@
+{
+  "version": "ghow-opening-flow-v1",
+  "initialState": "entry_prompt",
+  "exitStates": ["done", "closed"],
+  "states": {
+    "entry_prompt": {
+      "heading": "One small thing today?",
+      "subline": "A 5-minute, real-world action you can do right now. No account, no cost.",
+      "buttons": [
+        { "label": "Yes — show me how", "target": "mission_preview" },
+        { "label": "Not right now — just tell me what this is", "target": "soft_hook_explainer" }
+      ]
+    },
+    "mission_preview": {
+      "heading": "Here's one thing you can do right now",
+      "subline": "No account, no cost — log it when it's done.",
+      "showMissionCard": true,
+      "buttons": [
+        { "label": "Log it — done", "action": "log_selected", "target": "done" },
+        { "label": "Show me another", "action": "reshuffle" }
+      ]
+    },
+    "soft_hook_explainer": {
+      "heading": "What this is",
+      "subline": "The Game to Help Our World is open-source — its rules are public in Git. It costs $0, sends no spam, and moves at whatever pace you choose.",
+      "proof": "48 canonical missions; points are status-only under the Two-Ledger Law.",
+      "buttons": [
+        { "label": "See how missions work", "href": "./articles/how-missions-work.html", "action": "dismiss" },
+        { "label": "Leave quietly", "action": "dismiss", "target": "closed" }
+      ]
+    },
+    "done": {
+      "heading": "Logged — nice.",
+      "buttons": []
+    },
+    "closed": {
+      "heading": "",
+      "buttons": []
+    }
+  }
+}
