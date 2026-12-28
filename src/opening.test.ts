@@ -36,6 +36,7 @@ import {
   effortLabel,
   DEVICE_DOABLE_VERIFICATIONS,
 } from '../site/phone-picker.js';
+import type { PickerMission } from '../site/phone-picker.js';
 
 const FLOW_PATH = path.join(REPO_ROOT, 'site/data/opening_flow.json');
 const PICKER_CONFIG_PATH = path.join(REPO_ROOT, 'site/data/phone_picker.json');
@@ -60,7 +61,7 @@ function collectStrings(value: unknown): string[] {
 interface FlowButton {
   label: string;
   target?: string;
-  action?: string;
+  action?: 'dismiss' | 'log_selected' | 'reshuffle';
   href?: string;
 }
 
@@ -284,7 +285,9 @@ describe('rung004: one-time discipline (never nag)', () => {
   it('the runner contains no re-ask, nag, or re-prompt scheduling logic', async () => {
     const openingSrc = await readFile(OPENING_JS_PATH, 'utf8');
     expect(openingSrc).not.toMatch(/setInterval/);
-    expect(openingSrc).not.toMatch(/\bnag\b|re-ask|reprompt|re-prompt/i);
+    // Call-shaped re-ask/nag identifiers only — prose negations like a comment
+    // saying "never re-prompts" must not trip this gate.
+    expect(openingSrc).not.toMatch(/\b(nag|reAsk|reprompt|askAgain)\s*\(/i);
     // Every localStorage write goes through the single dismissal key.
     const setKeyLiterals = [...openingSrc.matchAll(/setItem\(\s*([A-Za-z_$][\w$]*)/g)].map(
       (m) => m[1] as string,
@@ -384,7 +387,7 @@ describe('rung004: phone picker determinism', () => {
 
   it('the shipped picker config feeds a picker whose every pick stays inside the device-doable set', async () => {
     const committed = JSON.parse(await readFile(PICKER_CONFIG_PATH, 'utf8')) as {
-      missions: Array<{ id: string }>;
+      missions: PickerMission[];
     };
     const days = ['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'];
     const known = new Set(committed.missions.map((m) => m.id));

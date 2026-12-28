@@ -35,6 +35,23 @@
            background: #ffd479; color: #10241c; padding: 0.6rem 1.2rem; border-radius: 2rem;
            font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
   #toast.show { opacity: 1; }
+  .opening { border: 1px solid #4f9473; border-radius: 1rem; background: #1c3a2d;
+             padding: 1rem; display: grid; gap: 0.5rem; }
+  .opening-heading { font-size: 1.2rem; margin: 0; }
+  .opening-subline, .opening-proof { font-size: 0.85rem; color: #b9d6c7; margin: 0; }
+  .opening-mission { font-size: 0.95rem; color: #ffd479; margin: 0; }
+  .opening-btn { background: #2c5a44; color: inherit; border: 1px solid #28513e;
+                 border-radius: 0.5rem; padding: 0.55rem 0.9rem; cursor: pointer;
+                 text-align: left; font-size: 0.92rem; }
+  .opening-btn:active { background: #3d7a5e; }
+  .picker-card { border: 1px solid #4f9473; border-radius: 1rem; background: #1c3a2d;
+                 padding: 0.9rem; display: grid; gap: 0.5rem; }
+  .picker-kicker { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+                   color: #ffd479; }
+  .picker-another { background: none; border: 1px solid #28513e; color: #b9d6c7;
+                    border-radius: 0.5rem; padding: 0.4rem 0.8rem; cursor: pointer;
+                    font-size: 0.85rem; text-align: left; }
+  .picker-another:active { background: #173327; }
 </style>
 </head>
 <body>
@@ -51,6 +68,8 @@
   <h1>Game to Help Our World</h1>
   <div class="total" id="total">0<small>points earned</small></div>
   <div class="note">Two-Ledger Law active &mdash; your ledger is stored on this device only.</div>
+  <div id="opening"></div>
+  <div id="picker"></div>
   <div id="missions"></div>
   <div class="cms-footer">
     Catalog &amp; articles managed by <a href="./portal.html">GlyphPress</a> &middot;
@@ -63,6 +82,10 @@
   import {
     addPoints, createLedger, getMissions, getMissionPoints, getTotal,
   } from './points.js';
+  import { mountOpening } from './opening.js';
+  import { createPicker } from './phone-picker.js';
+  import openingFlow from './data/opening_flow.json' with { type: 'json' };
+  import pickerConfig from './data/phone_picker.json' with { type: 'json' };
 
   // Client-side ledger, persisted in localStorage. Same pure core as the server.
   // TWO-LEDGER LAW: points are status only — no exchange, portability, or P2P.
@@ -122,11 +145,7 @@
         s.streak > 0 ? '\u{1F525} ' + s.streak + '-day streak' : '';
       btn.addEventListener('click', () => {
         try {
-          // Honor-system v1: a logged mission earns its canonical cap, dated today.
-          ledger = addPoints(ledger, m.id, m.points, todayIso());
-          saveLedger();
-          render();
-          toast('+' + m.points + ' \u2014 ' + m.title);
+          logMission(m);
           btn.classList.add('flash');
           setTimeout(() => btn.classList.remove('flash'), 500);
         } catch (err) {
@@ -144,6 +163,81 @@
     return d.getFullYear() + '-' + month + '-' + day;
   }
 
+  function loggedIds() {
+    return [...new Set(ledger.entries.map((e) => e.missionId))];
+  }
+
+  // "One thing from my phone right now" — deterministic single-card picker
+  // (seeded by today's date; identical ledger + day -> identical card).
+  let picker = createPicker({
+    missions: pickerConfig.missions,
+    dayKey: todayIso(),
+    loggedIds: loggedIds(),
+  });
+
+  // Shared tap-to-log path: mission card, picker card, and the opening flow's
+  // "Log it — done" all route through this one ledger write.
+  function logMission(mission) {
+    // Honor-system v1: a logged mission earns its canonical cap, dated today.
+    ledger = addPoints(ledger, mission.id, mission.points, todayIso());
+    saveLedger();
+    picker = createPicker({
+      missions: pickerConfig.missions,
+      dayKey: todayIso(),
+      loggedIds: loggedIds(),
+    });
+    render();
+    renderPicker();
+    toast('+' + mission.points + ' \u2014 ' + mission.title);
+  }
+
+  function renderPicker() {
+    const wrap = document.getElementById('picker');
+    wrap.textContent = '';
+    const m = picker.current();
+    const card = el(
+      '<div class="picker-card">' +
+        '<div class="picker-kicker"></div>' +
+        '<button class="mission picker-log" type="button">' +
+          '<span class="title"></span>' +
+          '<span class="meta"><span class="pts"></span><span class="effort"></span></span>' +
+        '</button>' +
+        '<button class="picker-another" type="button">Show me another</button>' +
+      '</div>'
+    );
+    card.querySelector('.picker-kicker').textContent = 'One thing from your phone right now';
+    card.querySelector('.title').textContent = m.title;
+    card.querySelector('.pts').textContent = m.points + ' pts';
+    card.querySelector('.effort').textContent = m.effortLabel;
+    card.querySelector('.picker-log').addEventListener('click', () => {
+      try {
+        logMission(m);
+      } catch (err) {
+        toast('Could not log \u2014 try again');
+      }
+    });
+    card.querySelector('.picker-another').addEventListener('click', () => {
+      picker.next();
+      renderPicker();
+    });
+    wrap.appendChild(card);
+  }
+
+  // One-time honest binary opening flow (first visit only). A dismissed flow
+  // is persisted under ghow-opening-v1 and never re-prompts on reload.
+  let openingPicks = 0;
+  mountOpening({
+    root: document.getElementById('opening'),
+    flow: openingFlow,
+    storage: localStorage,
+    pickMission: () => {
+      openingPicks += 1;
+      return openingPicks === 1 ? picker.current() : picker.next();
+    },
+    onLog: (mission) => logMission(mission),
+  });
+
+  renderPicker();
   render();
 </script>
 </body>
