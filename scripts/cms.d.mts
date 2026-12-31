@@ -45,12 +45,18 @@ export function renderPhonePickerConfig(missions: ResolvedMission[]): {
 export function resolveMissionsFromProject(project: unknown): ResolvedMission[];
 export function renderCatalogBlock(missions: ResolvedMission[]): string;
 export function compilePointsJs(repoRoot?: string): Promise<string>;
+export function compileGardenJs(repoRoot?: string): Promise<string>;
 export function validateGhowContent(
   projectRoot?: string,
 ): Promise<{ project: Record<string, unknown>; validation: ValidationResult }>;
 export function syncCatalog(
   repoRoot?: string,
-): Promise<{ missions: ResolvedMission[]; tsChanged: boolean; jsChanged: boolean }>;
+): Promise<{
+  missions: ResolvedMission[];
+  tsChanged: boolean;
+  jsChanged: boolean;
+  gardenJsChanged: boolean;
+}>;
 export function buildGhowSite(options?: {
   repoRoot?: string;
   outDir?: string;

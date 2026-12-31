@@ -89,6 +89,32 @@ export async function compilePointsJs(repoRoot = REPO_ROOT) {
 }
 
 /**
+ * Compile src/core/garden.ts to browser-ready ESM JS using the local TypeScript
+ * compiler. garden.ts imports './points.ts' with an explicit TS extension, so
+ * --rewriteRelativeImportExtensions rewrites it to './points.js' in the emit
+ * (which resolves against the shipped points.js next to garden-core.js).
+ */
+export async function compileGardenJs(repoRoot = REPO_ROOT) {
+  const tmpDir = await mkdtemp(path.join(tmpdir(), 'ghow-garden-'));
+  try {
+    const tscBin = path.join(
+      repoRoot,
+      'node_modules/.bin',
+      process.platform === 'win32' ? 'tsc.cmd' : 'tsc',
+    );
+    const gardenTs = path.join(repoRoot, 'src/core/garden.ts');
+    execFileSync(
+      tscBin,
+      ['--ignoreConfig', gardenTs, '--target', 'ES2022', '--module', 'ESNext', '--strict', '--rewriteRelativeImportExtensions', '--outDir', tmpDir],
+      { cwd: repoRoot, stdio: 'pipe' },
+    );
+    return await readFile(path.join(tmpDir, 'garden.js'), 'utf8');
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true });
+  }
+}
+
+/**
  * Load and validate a GlyphPress project root (schema + category refs + Two-Ledger Law).
  */
 export async function validateGhowContent(projectRoot = REPO_ROOT) {
@@ -139,7 +165,20 @@ export async function syncCatalog(repoRoot = REPO_ROOT) {
     await writeFile(sitePointsPath, compiledJs, 'utf8');
   }
 
-  return { missions, tsChanged, jsChanged };
+  const compiledGardenJs = await compileGardenJs(repoRoot);
+  const siteGardenCorePath = path.join(repoRoot, 'site/garden-core.js');
+  let prevGardenJs = '';
+  try {
+    prevGardenJs = await readFile(siteGardenCorePath, 'utf8');
+  } catch {
+    // site/garden-core.js will be written fresh
+  }
+  const gardenJsChanged = compiledGardenJs !== prevGardenJs;
+  if (gardenJsChanged) {
+    await writeFile(siteGardenCorePath, compiledGardenJs, 'utf8');
+  }
+
+  return { missions, tsChanged, jsChanged, gardenJsChanged };
 }
 
 /**
@@ -224,6 +263,8 @@ export async function buildGhowSite(options = {}) {
   const openingFlowJson = await readFile(path.join(repoRoot, 'site/data/opening_flow.json'), 'utf8');
   const openingJs = await readFile(path.join(repoRoot, 'site/opening.js'), 'utf8');
   const phonePickerJs = await readFile(path.join(repoRoot, 'site/phone-picker.js'), 'utf8');
+  const gardenJs = await readFile(path.join(repoRoot, 'site/garden.js'), 'utf8');
+  const gardenCoreJs = await compileGardenJs(repoRoot);
 
   return buildSite({
     projectRoot: repoRoot,
@@ -241,6 +282,8 @@ export async function buildGhowSite(options = {}) {
       { relativePath: 'data/phone_picker.json', content: pickerConfigJson },
       { relativePath: 'opening.js', content: openingJs },
       { relativePath: 'phone-picker.js', content: phonePickerJs },
+      { relativePath: 'garden.js', content: gardenJs },
+      { relativePath: 'garden-core.js', content: gardenCoreJs },
       ...vendorFiles,
     ],
   });
@@ -281,9 +324,9 @@ async function main(argv) {
   }
 
   if (cmd === 'sync') {
-    const { missions, tsChanged, jsChanged } = await syncCatalog(REPO_ROOT);
+    const { missions, tsChanged, jsChanged, gardenJsChanged } = await syncCatalog(REPO_ROOT);
     console.log(
-      `Synced ${missions.length} missions (points.ts: ${tsChanged ? 'updated' : 'up-to-date'}, site/points.js: ${jsChanged ? 'updated' : 'up-to-date'}).`,
+      `Synced ${missions.length} missions (points.ts: ${tsChanged ? 'updated' : 'up-to-date'}, site/points.js: ${jsChanged ? 'updated' : 'up-to-date'}, site/garden-core.js: ${gardenJsChanged ? 'updated' : 'up-to-date'}).`,
     );
     return;
   }
@@ -301,7 +344,7 @@ async function main(argv) {
           : undefined;
     const report = await buildGhowSite({ repoRoot: REPO_ROOT, outDir, generatedAt });
     console.log(`Built ${report.fileCount} files -> ${report.outDir}`);
-    console.log(`  Game UI:      index.html + points.js + chat.html (pure-core ledger + Tier 1 RAG + vendored glyphbot)`);
+    console.log(`  Game UI:      index.html + points.js + garden.js + chat.html (pure-core ledger + tile garden + Tier 1 RAG + vendored glyphbot)`);
     console.log(`  CMS Hub:      portal.html + admin/index.html`);
     console.log(
       `  Hilbert grid: ${report.pixelSpec.grid.side}x${report.pixelSpec.grid.side} (order ${report.pixelSpec.grid.hilbertOrder}, ${report.pixelSpec.grid.usedTiles} tiles)`,

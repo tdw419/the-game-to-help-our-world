@@ -52,6 +52,10 @@
                     border-radius: 0.5rem; padding: 0.4rem 0.8rem; cursor: pointer;
                     font-size: 0.85rem; text-align: left; }
   .picker-another:active { background: #173327; }
+  .garden-section { border: 1px solid #4f9473; border-radius: 1rem;
+                    background: #1c3a2d; padding: 1rem; display: grid; gap: 0.4rem; }
+  .garden-subline { font-size: 0.85rem; color: #b9d6c7; margin: 0; }
+  #garden-tiles svg { display: block; }
 </style>
 </head>
 <body>
@@ -70,6 +74,11 @@
   <div class="note">Two-Ledger Law active &mdash; your ledger is stored on this device only.</div>
   <div id="opening"></div>
   <div id="picker"></div>
+  <div id="garden" class="garden-section" hidden>
+    <h2>Your garden</h2>
+    <p class="garden-subline">Each tile is a mission you logged.</p>
+    <div id="garden-tiles"></div>
+  </div>
   <div id="missions"></div>
   <div class="cms-footer">
     Catalog &amp; articles managed by <a href="./portal.html">GlyphPress</a> &middot;
@@ -84,6 +93,7 @@
   } from './points.js';
   import { mountOpening } from './opening.js';
   import { createPicker } from './phone-picker.js';
+  import { mountGarden } from './garden.js';
   import openingFlow from './data/opening_flow.json' with { type: 'json' };
   import pickerConfig from './data/phone_picker.json' with { type: 'json' };
 
@@ -188,6 +198,7 @@
     });
     render();
     renderPicker();
+    gardenHandle.refresh();
     toast('+' + mission.points + ' \u2014 ' + mission.title);
   }
 
@@ -238,6 +249,16 @@
   });
 
   renderPicker();
+
+  // Glyph Garden: derived from the ledger after every tap-to-log write. The
+  // section stays hidden until the first tile is earned (nothing earned yet).
+  const gardenHandle = mountGarden({
+    section: document.getElementById('garden'),
+    tiles: document.getElementById('garden-tiles'),
+    storage: localStorage,
+    dayKey: todayIso,
+  });
+
   render();
 </script>
 </body>
