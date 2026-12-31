@@ -39,10 +39,12 @@
       ]
     },
     "rung005": {
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "title": "Glyph Garden — ledger-rendered tile garden (pure-core derivation + site renderer)",
       "ticket": ".factory/tickets/rung5_glyph_garden.md",
-      "difficulty": "medium"
+      "difficulty": "medium",
+      "claimed_by": "glm-builder",
+      "claimed_at": "2026-12-31T05:15:18-06:00"
     },
     "rung004": {
       "status": "LANDED",

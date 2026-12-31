@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import * as points from './points';
+import * as garden from './garden';
 import SOURCE from './points.ts?raw';
+import GARDEN_SOURCE from './garden.ts?raw';
 
 // Canonical mission ids and their point values come from missions.md (3–30 idiom).
 const MISSION_A = 'volunteer-animal-shelter'; // 15 pts
@@ -61,6 +63,20 @@ describe('points ledger', () => {
     // Pure-core discipline: no react / DOM / network surface in src/core.
     const bannedImports = /(from\s+['"](react|react-dom|node:http|node:https|node:net)['"]|fetch\(|XMLHttpRequest|document\.|window\.)/;
     expect(SOURCE.match(bannedImports)).toBeNull();
+  });
+
+  // rung005: the Glyph Garden core joins the two-ledger gate — closed export
+  // allowlist (deliberate extension, same change), same banned cash vocabulary,
+  // same pure-core no-DOM/no-network discipline.
+  it('garden core obeys the two-ledger law: closed export allowlist, no cash vocabulary, no DOM/network/storage surface', () => {
+    expect(Object.keys(garden).sort()).toEqual(['deriveGarden']);
+
+    const banned = /\b(usd|cash|convert|transfer|fiat|redeem|payout|withdraw)\w*\b/i;
+    expect(GARDEN_SOURCE.match(new RegExp(banned.source, 'gi'))).toBeNull();
+
+    const bannedSurface =
+      /(from\s+['"](react|react-dom|node:http|node:https|node:net)['"]|fetch\(|XMLHttpRequest|document\.|window\.|localStorage|WebSocket)/;
+    expect(GARDEN_SOURCE.match(bannedSurface)).toBeNull();
   });
 
   it('streak helper: consecutive-day adds increase the streak, same-day re-add does not', () => {
