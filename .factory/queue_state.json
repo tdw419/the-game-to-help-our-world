@@ -38,6 +38,12 @@
         "package-lock.json"
       ]
     },
+    "rung005": {
+      "status": "OPEN",
+      "title": "Glyph Garden — ledger-rendered tile garden (pure-core derivation + site renderer)",
+      "ticket": ".factory/tickets/rung5_glyph_garden.md",
+      "difficulty": "medium"
+    },
     "rung004": {
       "status": "LANDED",
       "title": "Honest Binary Opening Screen (deterministic JSON FSM) + 'One thing from my phone' picker on site/index.html",
