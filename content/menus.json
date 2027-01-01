@@ -3,10 +3,26 @@
     "id": "main",
     "title": "Main Menu",
     "items": [
-      { "label": "Play Game", "href": "index.html" },
-      { "label": "CMS Hub", "href": "portal.html" },
-      { "label": "Missions", "href": "collections/missions.html" },
-      { "label": "Two-Ledger Law", "href": "articles/two-ledger-law.html" }
+      {
+        "label": "Play Game",
+        "href": "index.html"
+      },
+      {
+        "label": "CMS Hub",
+        "href": "portal.html"
+      },
+      {
+        "label": "Missions",
+        "href": "collections/missions.html"
+      },
+      {
+        "label": "Two-Ledger Law",
+        "href": "articles/two-ledger-law.html"
+      },
+      {
+        "label": "Sustainability",
+        "href": "articles/game-first-sustainability.html"
+      }
     ]
   }
 ]
